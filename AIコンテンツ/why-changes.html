@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>なぜAIは"同じ質問"でも答えの質が変わるのか | AI教材</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       PAGE: why-changes
+       ============================================ */
+
+    /* NG例カード */
+    .pitfall-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .pitfall-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: flex-start;
+      background: #FFF;
+      border: 1px solid rgba(239,68,68,0.15);
+      border-left: 4px solid #EF4444;
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .pitfall-item:hover {
+      box-shadow: 0 8px 24px rgba(239,68,68,0.08);
+      transform: translateX(4px);
+    }
+    .pitfall-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 10px;
+      background: rgba(239,68,68,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .pitfall-body h4 { color: #EF4444; margin-bottom: 0.4rem; }
+    .pitfall-body p  { font-size: 0.9rem; }
+
+    /* 理由カード */
+    .reason-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .reason-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .reason-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(99,102,241,0.1);
+      border-color: rgba(99,102,241,0.25);
+    }
+    .reason-card .emoji { font-size: 1.75rem; margin-bottom: 0.75rem; display: block; }
+    .reason-card h4 { margin-bottom: 0.5rem; color: #1E1E2E; }
+    .reason-card p  { font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <div class="container">
+      <a href="index.html" class="nav-link">← 目次</a>
+      <span class="nav-current">なぜ答えの質が変わるのか</span>
+      <a href="input-design.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">目次</a> <span>/</span> <span>Section 1</span>
+      </div>
+      <h1 class="reveal">なぜAIは"同じ質問"でも<br>答えの質が変わるのか</h1>
+      <p class="subtitle reveal reveal-delay-1">
+        AIは「気分」で答えが変わるわけではありません。
+        問題は、あなたの入力の質にあります。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CORE CONCEPT
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">基本の考え方</span>
+        <h2 class="section-title reveal">AIは「察する」ことができない</h2>
+        <p class="section-subtitle reveal">
+          人間は文脈から意図を読み取れますが、AIは与えられた情報だけで回答を生成します。
+          入力が曖昧なら、回答も曖昧になる。それだけのことです。
+        </p>
+      </div>
+
+      <div class="highlight-quote reveal">
+        <p>AIはあなたの頭の中を読めません。あなたが情報を整理して伝えることが、良い回答を得る唯一の方法です。</p>
+      </div>
+
+      <!-- 3つの理由 -->
+      <div class="reason-grid" data-stagger>
+        <div class="reason-card reveal">
+          <span class="emoji">🎯</span>
+          <h4>目的が不明だと一般論になる</h4>
+          <p>「健康について」と言われても、ダイエット・筋トレ・メンタルヘルスのどれかわかりません。</p>
+        </div>
+        <div class="reason-card reveal reveal-delay-1">
+          <span class="emoji">📋</span>
+          <h4>情報がないと推測で補う</h4>
+          <p>コードのエラーを直してほしくても、コードを見せなければAIは推測するしかありません。</p>
+        </div>
+        <div class="reason-card reveal reveal-delay-2">
+          <span class="emoji">🔍</span>
+          <h4>文脈がないと最大公約数になる</h4>
+          <p>あなたのレベル・状況・制約を知らないと、誰にでも当てはまる薄い回答になります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       NG EXAMPLES
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">よくある失敗</span>
+        <h2 class="section-title reveal">こんな質問、していませんか？</h2>
+      </div>
+
+      <div class="pitfall-grid" data-stagger>
+        <div class="pitfall-item reveal">
+          <div class="pitfall-icon">💬</div>
+          <div class="pitfall-body">
+            <h4>「おすすめのレストランを教えて」</h4>
+            <p>場所・予算・シーン・好みがわからないと、AIは的外れな提案しかできません。東京在住なのに大阪のお店を勧められることも。</p>
+          </div>
+        </div>
+        <div class="pitfall-item reveal reveal-delay-1">
+          <div class="pitfall-icon">💻</div>
+          <div class="pitfall-body">
+            <h4>「このコードを直して」</h4>
+            <p>コードもエラーメッセージも共有しないと、AIは「変数名を確認してください」という的外れなアドバイスしかできません。</p>
+          </div>
+        </div>
+        <div class="pitfall-item reveal reveal-delay-2">
+          <div class="pitfall-icon">🏃</div>
+          <div class="pitfall-body">
+            <h4>「健康について教えて」</h4>
+            <p>ダイエット・筋トレ・睡眠・メンタルヘルス…どれを求めているかわからず、一般的な「野菜を食べましょう」で終わります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BEFORE / AFTER
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Before / After</span>
+        <h2 class="section-title reveal">具体性が、回答の質を変える</h2>
+      </div>
+
+      <div class="comparison reveal">
+        <div class="comparison-item bad">
+          <h4>✗ 情報不足</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"旅行の計画を立てて"</p>
+          <p>AIの回答：「パスポートを忘れずに」「ホテルを予約しましょう」など、誰でも知っている一般論。</p>
+        </div>
+        <div class="comparison-item good">
+          <h4>✓ 情報充実</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"東京在住、予算15万円、3泊4日で沖縄旅行。30代カップル、シュノーケリングが好き。おすすめのホテルと観光スポットを日程付きで教えて"</p>
+          <p>AIの回答：具体的なホテル名・観光スポット・移動手段を含む実用的な旅程表。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TIPS
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">実践ポイント</span>
+        <h2 class="section-title reveal">今日から使える4つの原則</h2>
+      </div>
+
+      <div class="step-list" data-stagger>
+        <div class="step-item reveal">
+          <div class="num-badge">1</div>
+          <div class="step-body">
+            <h4>AIはあなたの代わりに考えない</h4>
+            <p>あなたが情報を整理して伝えることが仕事。「これくらいわかるだろう」は禁物です。</p>
+          </div>
+        </div>
+        <div class="step-item reveal reveal-delay-1">
+          <div class="num-badge">2</div>
+          <div class="step-body">
+            <h4>5W1Hを意識する</h4>
+            <p>Who（誰が）/ What（何を）/ When（いつ）/ Where（どこで）/ Why（なぜ）/ How（どのように）を意識するだけで質が上がります。</p>
+          </div>
+        </div>
+        <div class="step-item reveal reveal-delay-2">
+          <div class="num-badge">3</div>
+          <div class="step-body">
+            <h4>曖昧な言葉を具体的な数字に変える</h4>
+            <p>「たくさん」→「5つ」、「早く」→「1時間以内」、「いい感じ」→「プロフェッショナルなトーンで」</p>
+          </div>
+        </div>
+        <div class="step-item reveal reveal-delay-3">
+          <div class="num-badge">4</div>
+          <div class="step-body">
+            <h4>最初から完璧を目指さない</h4>
+            <p>最初の回答がイマイチでも、フィードバックを重ねることで改善できます。AIはあなたのパートナーです。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav-bar bottom-nav">
+    <div class="container">
+      <a href="index.html" class="nav-link">← 目次</a>
+      <span class="nav-current">なぜ答えの質が変わるのか</span>
+      <a href="input-design.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 AI Learning Guide &nbsp;·&nbsp; <a href="index.html">目次に戻る</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

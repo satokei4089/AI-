@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>効果的な言葉の使い方 | AI教材</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       PAGE: effective-language
+       ============================================ */
+    .word-swap-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .word-swap {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      transition: all 0.3s ease;
+    }
+    .word-swap:hover {
+      border-color: rgba(99,102,241,0.25);
+      box-shadow: 0 4px 16px rgba(99,102,241,0.07);
+    }
+    .word-swap .ws-bad {
+      font-size: 0.9rem;
+      color: #EF4444;
+      font-weight: 600;
+      text-decoration: line-through;
+      text-decoration-color: rgba(239,68,68,0.5);
+    }
+    .word-swap .ws-arrow {
+      color: #6366F1;
+      font-size: 1.1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .word-swap .ws-good {
+      font-size: 0.9rem;
+      color: #10B981;
+      font-weight: 700;
+    }
+
+    /* Phrase categories */
+    .phrase-section {
+      margin-top: 2rem;
+    }
+    .phrase-cat {
+      margin-bottom: 2rem;
+    }
+    .phrase-cat-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6366F1;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .phrase-cat-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(99,102,241,0.15);
+    }
+    .phrase-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .phrase-pill {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.15);
+      border-radius: 100px;
+      padding: 0.45rem 1rem;
+      font-size: 0.875rem;
+      color: #4A4A6A;
+      font-weight: 500;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      transition: all 0.2s ease;
+    }
+    .phrase-pill:hover {
+      background: rgba(99,102,241,0.07);
+      border-color: rgba(99,102,241,0.3);
+      color: #6366F1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <div class="container">
+      <a href="role-selection.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">効果的な言葉の使い方</span>
+      <a href="prompt-templates.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">目次</a> <span>/</span> <span>Section 7</span>
+      </div>
+      <h1 class="reveal">効果的な<br>言葉の使い方</h1>
+      <p class="subtitle reveal reveal-delay-1">
+        AIが理解しやすい表現方法を学びましょう。
+        言葉の選び方ひとつで、AIの解釈が変わります。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CORE PRINCIPLE
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">基本原則</span>
+        <h2 class="section-title reveal">曖昧さを排除する3つの基本</h2>
+        <p class="section-subtitle reveal">
+          AIは人間のように文脈を読めません。具体的な言葉を使い、曖昧さを排除しましょう。
+        </p>
+      </div>
+
+      <div class="card-grid" data-stagger>
+        <div class="card reveal">
+          <div class="icon-badge">🔢</div>
+          <h3>具体的な数字を使う</h3>
+          <p>「たくさん」より「5つ」、「少し」より「100文字程度」。数字は曖昧さを排除します。</p>
+          <div class="example-box bad">"たくさんの例を挙げて"</div>
+          <div class="example-box good">"5つの具体例を挙げて"</div>
+        </div>
+        <div class="card reveal reveal-delay-1">
+          <div class="icon-badge">📌</div>
+          <h3>明確な指示動詞を使う</h3>
+          <p>「考えて」より「分析して」、「まとめて」より「箇点でまとめて」。動詞を具体的に。</p>
+          <div class="example-box bad">"健康について考えて"</div>
+          <div class="example-box good">"健康習慣を5つ分析して"</div>
+        </div>
+        <div class="card reveal reveal-delay-2">
+          <div class="icon-badge">🏗️</div>
+          <h3>構造を指定する</h3>
+          <p>「まとめて」より「箇点でまとめて」。出力の構造を指定することで使いやすくなります。</p>
+          <div class="example-box bad">"わかりやすくまとめて"</div>
+          <div class="example-box good">"ステップ1,2,3の形式でまとめて"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       WORD SWAP
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">言葉の置き換え</span>
+        <h2 class="section-title reveal">曖昧な言葉 → 具体的な言葉</h2>
+        <p class="section-subtitle reveal">これらの置き換えを意識するだけで、回答の質が変わります。</p>
+      </div>
+
+      <div class="word-swap-grid reveal" data-stagger>
+        <div class="word-swap">
+          <span class="ws-bad">"いい感じで"</span>
+          <span class="ws-arrow">→</span>
+          <span class="ws-good">"プロフェッショナルなトーンで"</span>
+        </div>
+        <div class="word-swap">
+          <span class="ws-bad">"適当に"</span>
+          <span class="ws-arrow">→</span>
+          <span class="ws-good">"バランスよく"</span>
+        </div>
+        <div class="word-swap">
+          <span class="ws-bad">"たくさん"</span>
+          <span class="ws-arrow">→</span>
+          <span class="ws-good">"5つ"</span>
+        </div>
+        <div class="word-swap">
+          <span class="ws-bad">"考えて"</span>
+          <span class="ws-arrow">→</span>
+          <span class="ws-good">"分析して"</span>
+        </div>
+        <div class="word-swap">
+          <span class="ws-bad">"まとめて"</span>
+          <span class="ws-arrow">→</span>
+          <span class="ws-good">"箇点でまとめて"</span>
+        </div>
+        <div class="word-swap">
+          <span class="ws-bad">"教えて"</span>
+          <span class="ws-arrow">→</span>
+          <span class="ws-good">"ステップバイステップで説明して"</span>
+        </div>
+        <div class="word-swap">
+          <span class="ws-bad">"提案して"</span>
+          <span class="ws-arrow">→</span>
+          <span class="ws-good">"3つの具体的な解決策を提案して"</span>
+        </div>
+        <div class="word-swap">
+          <span class="ws-bad">"わかりやすく"</span>
+          <span class="ws-arrow">→</span>
+          <span class="ws-good">"中学生でも理解できる言葉で"</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       EFFECTIVE PHRASES
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">フレーズ集</span>
+        <h2 class="section-title reveal">効果的なフレーズ集</h2>
+        <p class="section-subtitle reveal">これらのフレーズをそのまま使えます。</p>
+      </div>
+
+      <div class="phrase-section reveal">
+        <div class="phrase-cat">
+          <div class="phrase-cat-title">指示語</div>
+          <div class="phrase-pills">
+            <span class="phrase-pill">〜してください</span>
+            <span class="phrase-pill">分析して</span>
+            <span class="phrase-pill">比較して</span>
+            <span class="phrase-pill">評価して</span>
+            <span class="phrase-pill">改善して</span>
+            <span class="phrase-pill">要約して</span>
+          </div>
+        </div>
+        <div class="phrase-cat">
+          <div class="phrase-cat-title">構造語</div>
+          <div class="phrase-pills">
+            <span class="phrase-pill">まず〜次に〜最後に</span>
+            <span class="phrase-pill">ステップバイステップで</span>
+            <span class="phrase-pill">箇点でまとめて</span>
+            <span class="phrase-pill">表形式で</span>
+            <span class="phrase-pill">番号付きリストで</span>
+          </div>
+        </div>
+        <div class="phrase-cat">
+          <div class="phrase-cat-title">品質語</div>
+          <div class="phrase-pills">
+            <span class="phrase-pill">科学的根拠に基づいて</span>
+            <span class="phrase-pill">具体例を含めて</span>
+            <span class="phrase-pill">実践的な内容で</span>
+            <span class="phrase-pill">プロフェッショナルなトーンで</span>
+          </div>
+        </div>
+        <div class="phrase-cat">
+          <div class="phrase-cat-title">対象語</div>
+          <div class="phrase-pills">
+            <span class="phrase-pill">初心者向けに</span>
+            <span class="phrase-pill">子供でも理解できる言葉で</span>
+            <span class="phrase-pill">ビジネスパーソン向けに</span>
+            <span class="phrase-pill">専門家向けに</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BEFORE / AFTER
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">改善例</span>
+        <h2 class="section-title reveal">言葉を変えると、ここまで変わる</h2>
+      </div>
+
+      <div class="comparison reveal">
+        <div class="comparison-item bad">
+          <h4>✗ 改善前</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"健康について書いて"</p>
+          <p>AIは「健康」の何について書けばいいかわからず、一般的な内容になります。</p>
+        </div>
+        <div class="comparison-item good">
+          <h4>✓ 改善後</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"健康維持のための5つの習慣を、科学的根拠とともに箇点で説明してください"</p>
+          <p>数字・構造・品質基準が明確で、実用的な回答が得られます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav-bar bottom-nav">
+    <div class="container">
+      <a href="role-selection.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">効果的な言葉の使い方</span>
+      <a href="prompt-templates.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 AI Learning Guide &nbsp;·&nbsp; <a href="index.html">目次に戻る</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

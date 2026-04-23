@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>初心者が陥りやすい落とし穴 | AI教材</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       PAGE: common-issues
+       ============================================ */
+    .trap-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .trap-card {
+      background: #FFF;
+      border: 1px solid rgba(245,158,11,0.15);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+    }
+    .trap-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 8px 24px rgba(245,158,11,0.08);
+      border-color: rgba(245,158,11,0.3);
+    }
+    .trap-num {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #F59E0B, #FCD34D);
+      color: #FFF;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .trap-body h4 { color: #92400E; margin-bottom: 0.4rem; }
+    .trap-body .trap-bad {
+      font-size: 0.9rem;
+      color: #EF4444;
+      font-weight: 600;
+      background: rgba(239,68,68,0.06);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      margin: 0.5rem 0;
+      font-family: 'SF Mono', monospace;
+    }
+    .trap-body p { font-size: 0.875rem; }
+    .trap-body .fix {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(245,158,11,0.12);
+    }
+    .trap-body .fix-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #10B981;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .trap-body .fix p { font-size: 0.875rem; color: #4A4A6A; }
+
+    .checklist-card {
+      background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(129,140,248,0.03));
+      border: 1px solid rgba(99,102,241,0.15);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    .checklist-card h3 { margin-bottom: 1.25rem; color: #1E1E2E; }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(99,102,241,0.08);
+      font-size: 0.925rem;
+      color: #4A4A6A;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: #6366F1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <div class="container">
+      <a href="input-design.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">初心者が陥りやすい落とし穴</span>
+      <a href="five-elements.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">目次</a> <span>/</span> <span>Section 3</span>
+      </div>
+      <h1 class="reveal">初心者が陥りやすい<br>落とし穴</h1>
+      <p class="subtitle reveal reveal-delay-1">
+        AIを使い始めたばかりの方がよくやってしまうミスがあります。
+        これらを知っておくだけで、最初から高品質な回答を得られます。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       5 TRAPS
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">5つの落とし穴</span>
+        <h2 class="section-title reveal">やってしまいがちな5つのミス</h2>
+        <p class="section-subtitle reveal">これらを避けるだけで、AIの回答品質が大きく向上します。</p>
+      </div>
+
+      <div class="trap-grid" data-stagger>
+        <div class="trap-card reveal">
+          <div class="trap-num">1</div>
+          <div class="trap-body">
+            <h4>情報共有を忘れる</h4>
+            <div class="trap-bad">"このコードが動かないんだけど"</div>
+            <p>コードやエラーメッセージを共有しないと、AIは正確な助けができません。</p>
+            <div class="fix">
+              <div class="fix-label">✓ 改善策</div>
+              <p>コード全文・エラーメッセージ・何をしようとしているかを一緒に共有する。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="trap-card reveal reveal-delay-1">
+          <div class="trap-num">2</div>
+          <div class="trap-body">
+            <h4>漠然としすぎる質問</h4>
+            <div class="trap-bad">"健康について教えて"</div>
+            <p>健康にはダイエット・運動・精神衛生など様々な側面があります。AIはあなたの具体的な関心を推測できません。</p>
+            <div class="fix">
+              <div class="fix-label">✓ 改善策</div>
+              <p>「体重を5kg減らしたい。食事と運動のアドバイスを」のように目的を明確にする。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="trap-card reveal reveal-delay-2">
+          <div class="trap-num">3</div>
+          <div class="trap-body">
+            <h4>AIの知識を過信する</h4>
+            <div class="trap-bad">"AIなら何でも知ってるだろう"</div>
+            <p>AIは最新の知識を持っていますが、あなたの個人的な文脈を知りません。基本情報を省略しないことが大切です。</p>
+            <div class="fix">
+              <div class="fix-label">✓ 改善策</div>
+              <p>あなたのレベル・使用ツール・過去に試した方法・制約条件を必ず共有する。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="trap-card reveal">
+          <div class="trap-num">4</div>
+          <div class="trap-body">
+            <h4>一度で完璧を求める</h4>
+            <div class="trap-bad">"最初の回答がイマイチでも、そのまま使う"</div>
+            <p>AIの回答は完璧ではありません。フィードバックを与えることで改善できます。</p>
+            <div class="fix">
+              <div class="fix-label">✓ 改善策</div>
+              <p>「もっと詳しく」「具体例を追加して」「この部分を変更して」と追加指示を出す。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="trap-card reveal reveal-delay-1">
+          <div class="trap-num">5</div>
+          <div class="trap-body">
+            <h4>専門用語を多用する</h4>
+            <div class="trap-bad">"SEO対策でAPIを使ってクラウドに..."</div>
+            <p>AIは専門用語を理解しますが、あなたが本当に理解しているか判断できず、的外れな回答になることがあります。</p>
+            <div class="fix">
+              <div class="fix-label">✓ 改善策</div>
+              <p>「SEO対策」→「検索エンジンで上位表示されるように」と平易な言葉で伝える。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CHECKLIST
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">チェックリスト</span>
+        <h2 class="section-title reveal">質問する前の確認リスト</h2>
+        <p class="section-subtitle reveal">依頼を送る前に、このリストで確認しましょう。</p>
+      </div>
+
+      <div class="checklist-card reveal">
+        <h3>送信前チェック</h3>
+        <label class="checklist-item">
+          <input type="checkbox"> 必要な情報（コード・エラー・背景）を全て共有したか？
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox"> 質問が具体的か？（5W1Hを意識）
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox"> 自分のレベルや前提知識を伝えたか？
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox"> 出力形式を指定したか？
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox"> 回答を改善するためのフィードバックを準備したか？
+        </label>
+      </div>
+
+      <div class="highlight-quote reveal" style="margin-top:2rem;">
+        <p>3つ以上チェックできれば、かなり良い依頼です。全部チェックできれば、プロ並みの回答が期待できます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GROWTH TIPS
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">上達のコツ</span>
+        <h2 class="section-title reveal">初心者でも上達できる4つのコツ</h2>
+      </div>
+
+      <div class="card-grid" data-stagger>
+        <div class="card reveal">
+          <div class="icon-badge">💬</div>
+          <h3>対話を意識する</h3>
+          <p>一方的な質問ではなく、会話を続けることで回答が改善されます。AIはパートナーです。</p>
+        </div>
+        <div class="card reveal reveal-delay-1">
+          <div class="icon-badge">📝</div>
+          <h3>記録を取る</h3>
+          <p>良い質問と悪い質問をメモしておくことで、自分のパターンが見えてきます。</p>
+        </div>
+        <div class="card reveal reveal-delay-2">
+          <div class="icon-badge">🎯</div>
+          <h3>小さな成功を積む</h3>
+          <p>完璧主義にならず、徐々に改善していくことが上達の近道です。</p>
+        </div>
+        <div class="card reveal reveal-delay-3">
+          <div class="icon-badge">🔄</div>
+          <h3>フィードバックを活用</h3>
+          <p>最初の回答がイマイチでも、フィードバックを重ねることで必ず改善できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav-bar bottom-nav">
+    <div class="container">
+      <a href="input-design.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">初心者が陥りやすい落とし穴</span>
+      <a href="five-elements.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 AI Learning Guide &nbsp;·&nbsp; <a href="index.html">目次に戻る</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

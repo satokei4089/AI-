@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>役割の選び方 | AI教材</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       PAGE: role-selection
+       ============================================ */
+    .selection-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .matrix-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: all 0.3s ease;
+    }
+    .matrix-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(99,102,241,0.1);
+      border-color: rgba(99,102,241,0.25);
+    }
+    .matrix-card .m-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .matrix-card h4 { color: #1E1E2E; margin-bottom: 0.5rem; }
+    .matrix-card p  { font-size: 0.875rem; margin-bottom: 0.75rem; }
+    .matrix-card .role-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .matrix-card .role-list li {
+      font-size: 0.825rem;
+      color: #4A4A6A;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(99,102,241,0.06);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .matrix-card .role-list li:last-child { border-bottom: none; }
+    .matrix-card .role-list li::before {
+      content: '→';
+      color: #6366F1;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* Decision flow */
+    .decision-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 2rem;
+    }
+    .flow-step {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1.25rem;
+      align-items: flex-start;
+      position: relative;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 1.2rem;
+      top: 2.5rem;
+      bottom: -1rem;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(99,102,241,0.3), rgba(99,102,241,0.1));
+    }
+    .flow-dot {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366F1, #818CF8);
+      color: #FFF;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .flow-body {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+    .flow-body:hover {
+      border-color: rgba(99,102,241,0.25);
+      box-shadow: 0 4px 16px rgba(99,102,241,0.08);
+    }
+    .flow-body h4 { color: #1E1E2E; margin-bottom: 0.35rem; }
+    .flow-body p  { font-size: 0.875rem; }
+    .flow-body .flow-example {
+      margin-top: 0.6rem;
+      font-size: 0.825rem;
+      color: #6366F1;
+      font-weight: 600;
+      background: rgba(99,102,241,0.07);
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <div class="container">
+      <a href="role-importance.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">役割の選び方</span>
+      <a href="effective-language.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">目次</a> <span>/</span> <span>Section 6</span>
+      </div>
+      <h1 class="reveal">役割の<br>選び方</h1>
+      <p class="subtitle reveal reveal-delay-1">
+        目的に合った役割を選ぶことで、AIの回答が最適化されます。
+        役割選びは「AIを味方につける」第一歩です。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SELECTION CRITERIA
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">選び方の基準</span>
+        <h2 class="section-title reveal">役割を選ぶ4つの視点</h2>
+        <p class="section-subtitle reveal">役割を選ぶときは、以下の4つの視点から考えましょう。</p>
+      </div>
+
+      <div class="card-grid" data-stagger>
+        <div class="card reveal">
+          <div class="icon-badge">🎯</div>
+          <h3>目的に合った専門性</h3>
+          <p>何を達成したいか。ビジネス提案なら「コンサルタント」、学習なら「教師」。</p>
+        </div>
+        <div class="card reveal reveal-delay-1">
+          <div class="icon-badge">👥</div>
+          <h3>対象者のレベル</h3>
+          <p>誰が使うのか。初心者向けなら「わかりやすく教える○○」、上級者なら専門家の役割。</p>
+        </div>
+        <div class="card reveal reveal-delay-2">
+          <div class="icon-badge">🔭</div>
+          <h3>必要な視点</h3>
+          <p>どんな角度から見るか。批判的な視点なら「評論家」、実践的なら「実務家」。</p>
+        </div>
+        <div class="card reveal reveal-delay-3">
+          <div class="icon-badge">💬</div>
+          <h3>期待するスタイル</h3>
+          <p>どんな話し方か。フォーマルなら「教授」、親しみやすいなら「コーチ」。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ROLE BY PURPOSE
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">目的別ガイド</span>
+        <h2 class="section-title reveal">目的別おすすめ役割</h2>
+      </div>
+
+      <div class="selection-matrix" data-stagger>
+        <div class="matrix-card reveal">
+          <span class="m-icon">📚</span>
+          <h4>学習・教育</h4>
+          <p>知識を習得したい、理解を深めたい</p>
+          <ul class="role-list">
+            <li>小学校教師 — 基礎から優しく説明</li>
+            <li>大学教授 — 深い理論と根拠</li>
+            <li>チューター — 個別指導風</li>
+            <li>プログラミング講師 — ステップ指導</li>
+          </ul>
+        </div>
+        <div class="matrix-card reveal reveal-delay-1">
+          <span class="m-icon">💼</span>
+          <h4>ビジネス</h4>
+          <p>戦略立案、分析、提案が必要</p>
+          <ul class="role-list">
+            <li>コンサルタント — 戦略的な提案</li>
+            <li>マネージャー — 実践的なアドバイス</li>
+            <li>アナリスト — データに基づく分析</li>
+            <li>マーケター — 売上向上の視点</li>
+          </ul>
+        </div>
+        <div class="matrix-card reveal reveal-delay-2">
+          <span class="m-icon">✍️</span>
+          <h4>クリエイティブ</h4>
+          <p>文章作成、アイデア出し、表現</p>
+          <ul class="role-list">
+            <li>コピーライター — 魅力的な表現</li>
+            <li>編集者 — 構造化と改善</li>
+            <li>クリエイティブディレクター — 革新的なアイデア</li>
+            <li>ブロガー — 読みやすい文章</li>
+          </ul>
+        </div>
+        <div class="matrix-card reveal">
+          <span class="m-icon">🔬</span>
+          <h4>専門・技術</h4>
+          <p>専門知識、技術的な問題解決</p>
+          <ul class="role-list">
+            <li>エンジニア — 技術的な実装</li>
+            <li>医師 — 健康・医療の知識</li>
+            <li>弁護士 — 法律的な観点</li>
+            <li>栄養士 — 食事・健康の指導</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       HOW TO REFINE
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">役割を磨く</span>
+        <h2 class="section-title reveal">役割をより具体的にする4ステップ</h2>
+      </div>
+
+      <div class="decision-flow" data-stagger>
+        <div class="flow-step reveal">
+          <div class="flow-dot">1</div>
+          <div class="flow-body">
+            <h4>大まかな分野を決める</h4>
+            <p>まず「教育」「ビジネス」「クリエイティブ」など大きなカテゴリを決めます。</p>
+            <span class="flow-example">例：「教育」</span>
+          </div>
+        </div>
+        <div class="flow-step reveal reveal-delay-1">
+          <div class="flow-dot">2</div>
+          <div class="flow-body">
+            <h4>専門分野を絞る</h4>
+            <p>「先生」ではなく「数学教師」「プログラミング講師」のように専門を絞ります。</p>
+            <span class="flow-example">例：「プログラミング講師」</span>
+          </div>
+        </div>
+        <div class="flow-step reveal reveal-delay-2">
+          <div class="flow-dot">3</div>
+          <div class="flow-body">
+            <h4>経験・レベルを加える</h4>
+            <p>「ベテランの」「経験豊富な」を加えることで信頼性が高まります。</p>
+            <span class="flow-example">例：「ベテランのプログラミング講師」</span>
+          </div>
+        </div>
+        <div class="flow-step reveal reveal-delay-3">
+          <div class="flow-dot">4</div>
+          <div class="flow-body">
+            <h4>対象を意識する</h4>
+            <p>「初心者向けの」「子供向けの」など対象を加えることで最適化されます。</p>
+            <span class="flow-example">例：「初心者向けのベテランプログラミング講師」</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BEFORE / AFTER
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">実践例</span>
+        <h2 class="section-title reveal">役割の具体性で回答が変わる</h2>
+      </div>
+
+      <div class="comparison reveal">
+        <div class="comparison-item bad">
+          <h4>✗ 一般的な役割</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"あなたは先生です。プログラミングを教えて"</p>
+          <p>回答：基本的な説明。どのレベルに合わせるか不明で、内容が薄くなりがち。</p>
+        </div>
+        <div class="comparison-item good">
+          <h4>✓ 具体的な役割</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"あなたはベテランのプログラミング講師です。初心者にPythonの基礎を1時間で学べるように教えて"</p>
+          <p>回答：実践的なカリキュラム。初心者に合わせた説明と、1時間という制約を考慮した構成。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav-bar bottom-nav">
+    <div class="container">
+      <a href="role-importance.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">役割の選び方</span>
+      <a href="effective-language.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 AI Learning Guide &nbsp;·&nbsp; <a href="index.html">目次に戻る</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

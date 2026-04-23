@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIの精度は入力設計で変わる | AI教材</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       PAGE: input-design
+       ============================================ */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .phrase-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.12);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: all 0.3s ease;
+    }
+    .phrase-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(99,102,241,0.1);
+      border-color: rgba(99,102,241,0.3);
+    }
+    .phrase-card .phrase-text {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #6366F1;
+      background: rgba(99,102,241,0.07);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 0.6rem;
+    }
+    .phrase-card p { font-size: 0.825rem; }
+
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .principle-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: all 0.3s ease;
+    }
+    .principle-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(99,102,241,0.1);
+    }
+    .principle-card .p-num {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #6366F1, #818CF8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .principle-card h4 { margin-bottom: 0.5rem; color: #1E1E2E; }
+    .principle-card p  { font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <div class="container">
+      <a href="why-changes.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">AIの精度は入力設計で変わる</span>
+      <a href="common-issues.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">目次</a> <span>/</span> <span>Section 2</span>
+      </div>
+      <h1 class="reveal">AIの精度は<br>入力設計で変わる</h1>
+      <p class="subtitle reveal reveal-delay-1">
+        AIは魔法の箱ではありません。あなたの入力が、AIの力を引き出す鍵です。
+        良い入力を作るための基本原則を学びましょう。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CORE CONCEPT
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">入力設計とは</span>
+        <h2 class="section-title reveal">「文脈」を提供することが、入力設計の本質</h2>
+        <p class="section-subtitle reveal">
+          AIは膨大なデータを学習していますが、あなたの具体的な状況を知りません。
+          入力設計とは、AIに「文脈」を提供するスキルです。
+        </p>
+      </div>
+
+      <div class="comparison reveal">
+        <div class="comparison-item bad">
+          <h4>✗ 設計なし</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"ブログ記事を書いて"</p>
+          <p>AIの回答：一般的なブログ記事のテンプレート。面白くなく、役に立たない。</p>
+        </div>
+        <div class="comparison-item good">
+          <h4>✓ 設計あり</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"あなたは人気ブロガーです。初心者向けに『毎日の習慣で人生を変える方法』というテーマで500文字、具体例3つ、箇点形式で書いてください。"</p>
+          <p>AIの回答：具体的なテーマに沿った、魅力的で実践的な記事。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       4 PRINCIPLES
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">4つの原則</span>
+        <h2 class="section-title reveal">入力設計に必要な4つの要素</h2>
+      </div>
+
+      <div class="principle-grid" data-stagger>
+        <div class="principle-card reveal">
+          <div class="p-num">01</div>
+          <h4>目的の明確化</h4>
+          <p>何を達成したいのかを伝える。「ブログ記事を書く」ではなく「新規顧客を獲得するためのブログ記事を書く」。</p>
+        </div>
+        <div class="principle-card reveal reveal-delay-1">
+          <div class="p-num">02</div>
+          <h4>対象の指定</h4>
+          <p>誰向けの回答なのかを伝える。「初心者向け」「30代ビジネスパーソン向け」など。</p>
+        </div>
+        <div class="principle-card reveal reveal-delay-2">
+          <div class="p-num">03</div>
+          <h4>条件の設定</h4>
+          <p>予算・時間・制約などを伝える。「500文字以内」「無料ツールのみ」「1週間で完了」など。</p>
+        </div>
+        <div class="principle-card reveal reveal-delay-3">
+          <div class="p-num">04</div>
+          <h4>出力形式の指定</h4>
+          <p>どんな形で欲しいのかを伝える。「箇点形式」「ステップバイステップ」「表形式」など。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       MAGIC PHRASES
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">すぐ使える</span>
+        <h2 class="section-title reveal">精度を上げる「魔法のフレーズ」</h2>
+        <p class="section-subtitle reveal">これらのフレーズを入力に加えるだけで、回答の質が変わります。</p>
+      </div>
+
+      <div class="phrase-grid" data-stagger>
+        <div class="phrase-card reveal">
+          <span class="phrase-text">"あなたは○○です"</span>
+          <p>役割を与えて専門性を引き出す</p>
+        </div>
+        <div class="phrase-card reveal reveal-delay-1">
+          <span class="phrase-text">"○○向けに"</span>
+          <p>対象を指定してカスタマイズ</p>
+        </div>
+        <div class="phrase-card reveal reveal-delay-2">
+          <span class="phrase-text">"具体例を○つ入れて"</span>
+          <p>抽象を避けて実践的な回答に</p>
+        </div>
+        <div class="phrase-card reveal reveal-delay-3">
+          <span class="phrase-text">"○○形式で"</span>
+          <p>出力形式を指定して使いやすく</p>
+        </div>
+        <div class="phrase-card reveal">
+          <span class="phrase-text">"ステップバイステップで"</span>
+          <p>複雑なタスクを分解して理解しやすく</p>
+        </div>
+        <div class="phrase-card reveal reveal-delay-1">
+          <span class="phrase-text">"科学的根拠に基づいて"</span>
+          <p>信頼性の高い情報を引き出す</p>
+        </div>
+        <div class="phrase-card reveal reveal-delay-2">
+          <span class="phrase-text">"○文字以内で"</span>
+          <p>長さを制限して読みやすく</p>
+        </div>
+        <div class="phrase-card reveal reveal-delay-3">
+          <span class="phrase-text">"初心者でもわかるように"</span>
+          <p>難易度を調整して理解しやすく</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TIPS
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">実践Tips</span>
+        <h2 class="section-title reveal">初心者向け実践Tips</h2>
+      </div>
+
+      <div class="step-list reveal" data-stagger>
+        <div class="step-item reveal">
+          <div class="num-badge">1</div>
+          <div class="step-body">
+            <h4>5W1Hを意識する</h4>
+            <p>Who / What / When / Where / Why / How を意識するだけで、入力の質が大幅に向上します。</p>
+          </div>
+        </div>
+        <div class="step-item reveal reveal-delay-1">
+          <div class="num-badge">2</div>
+          <div class="step-body">
+            <h4>具体的な数字を使う</h4>
+            <p>「たくさん」より「5つ」、「早い」より「1時間以内」。数字は曖昧さを排除します。</p>
+          </div>
+        </div>
+        <div class="step-item reveal reveal-delay-2">
+          <div class="num-badge">3</div>
+          <div class="step-body">
+            <h4>段階的に聞く</h4>
+            <p>複雑なタスクは小さく分けて聞く。一度に全部解決しようとしないことが大切です。</p>
+          </div>
+        </div>
+        <div class="step-item reveal reveal-delay-3">
+          <div class="num-badge">4</div>
+          <div class="step-body">
+            <h4>フィードバックを活用する</h4>
+            <p>最初の回答を基に「もっと詳しく」「この部分を変えて」と追加質問することで改善できます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav-bar bottom-nav">
+    <div class="container">
+      <a href="why-changes.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">AIの精度は入力設計で変わる</span>
+      <a href="common-issues.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 AI Learning Guide &nbsp;·&nbsp; <a href="index.html">目次に戻る</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

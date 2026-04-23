@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>良い依頼の5つの要素 | AI教材</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       PAGE: five-elements
+       ============================================ */
+
+    /* 5要素カード */
+    .elements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .element-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .element-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6366F1, #818CF8);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .element-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(99,102,241,0.12);
+      border-color: rgba(99,102,241,0.25);
+    }
+    .element-card:hover::before { transform: scaleX(1); }
+    .element-card .e-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #6366F1, #818CF8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .element-card .e-en {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8888AA;
+      margin-bottom: 0.25rem;
+    }
+    .element-card h4 { color: #1E1E2E; margin-bottom: 0.5rem; }
+    .element-card p  { font-size: 0.825rem; }
+
+    /* 詳細セクション */
+    .detail-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .detail-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+    }
+    .detail-card:hover {
+      box-shadow: 0 8px 24px rgba(99,102,241,0.08);
+      border-color: rgba(99,102,241,0.2);
+    }
+    .detail-card .d-badge {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366F1, #818CF8);
+      color: #FFF;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .detail-card h4 { color: #1E1E2E; margin-bottom: 0.4rem; }
+    .detail-card p  { font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .detail-card .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .detail-card .ex-tag {
+      font-size: 0.8rem;
+      background: rgba(99,102,241,0.07);
+      color: #6366F1;
+      border: 1px solid rgba(99,102,241,0.15);
+      border-radius: 100px;
+      padding: 0.25rem 0.75rem;
+      font-weight: 600;
+    }
+
+    /* 組み合わせ例 */
+    .combo-box {
+      background: var(--dark-2);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    .combo-box .combo-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #A5B4FC;
+      margin-bottom: 1rem;
+    }
+    .combo-box .combo-text {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.85;
+      font-family: -apple-system, sans-serif;
+    }
+    .combo-box .combo-text mark {
+      background: rgba(99,102,241,0.3);
+      color: #A5B4FC;
+      border-radius: 4px;
+      padding: 0.1em 0.3em;
+    }
+    .combo-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .combo-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }
+    .combo-item .ci-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A5B4FC;
+      margin-bottom: 0.25rem;
+    }
+    .combo-item .ci-val {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* チェックリスト */
+    .check-card {
+      background: linear-gradient(135deg, rgba(16,185,129,0.05), rgba(16,185,129,0.02));
+      border: 1px solid rgba(16,185,129,0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    .check-card h3 { color: #1E1E2E; margin-bottom: 1.25rem; }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(16,185,129,0.1);
+      font-size: 0.925rem;
+      color: #4A4A6A;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-row input[type="checkbox"] {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: #10B981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <div class="container">
+      <a href="common-issues.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">良い依頼の5つの要素</span>
+      <a href="role-importance.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">目次</a> <span>/</span> <span>Section 4</span>
+      </div>
+      <h1 class="reveal">良い依頼の<br>5つの要素</h1>
+      <p class="subtitle reveal reveal-delay-1">
+        これらを意識するだけで、AIの回答品質が劇的に向上します。
+        全部含める必要はありませんが、多いほど良い回答が得られます。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       5 ELEMENTS OVERVIEW
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">5つの要素</span>
+        <h2 class="section-title reveal">良い依頼を構成する5つの要素</h2>
+      </div>
+
+      <div class="elements-grid" data-stagger>
+        <div class="element-card reveal">
+          <div class="e-num">1</div>
+          <div class="e-en">Role</div>
+          <h4>役割</h4>
+          <p>AIに専門家の役割を与える</p>
+        </div>
+        <div class="element-card reveal reveal-delay-1">
+          <div class="e-num">2</div>
+          <div class="e-en">Task</div>
+          <h4>タスク</h4>
+          <p>何をして欲しいか明確に</p>
+        </div>
+        <div class="element-card reveal reveal-delay-2">
+          <div class="e-num">3</div>
+          <div class="e-en">Context</div>
+          <h4>文脈</h4>
+          <p>背景情報を詳しく提供</p>
+        </div>
+        <div class="element-card reveal reveal-delay-3">
+          <div class="e-num">4</div>
+          <div class="e-en">Constraints</div>
+          <h4>制約</h4>
+          <p>条件や制限を指定する</p>
+        </div>
+        <div class="element-card reveal reveal-delay-4">
+          <div class="e-num">5</div>
+          <div class="e-en">Format</div>
+          <h4>形式</h4>
+          <p>出力形式を指定する</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       DETAIL EACH ELEMENT
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">詳細解説</span>
+        <h2 class="section-title reveal">各要素の使い方</h2>
+      </div>
+
+      <div class="detail-section" data-stagger>
+        <div class="detail-card reveal">
+          <div class="d-badge">R</div>
+          <div>
+            <h4>役割（Role）— AIに専門家の視点を与える</h4>
+            <p>「あなたは○○です」と指定するだけで、AIはその専門性を活かした回答を生成します。</p>
+            <div class="examples">
+              <span class="ex-tag">栄養士</span>
+              <span class="ex-tag">マーケティングマネージャー</span>
+              <span class="ex-tag">プログラミング講師</span>
+              <span class="ex-tag">キャリアカウンセラー</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-card reveal reveal-delay-1">
+          <div class="d-badge">T</div>
+          <div>
+            <h4>タスク（Task）— 何をして欲しいか動詞で明確に</h4>
+            <p>「〜してください」と動詞で始めることで、AIは何をすべきか明確に理解できます。</p>
+            <div class="examples">
+              <span class="ex-tag">ブログ記事を作成して</span>
+              <span class="ex-tag">ステップバイステップで説明して</span>
+              <span class="ex-tag">3つの解決策を提案して</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-card reveal reveal-delay-2">
+          <div class="d-badge">C</div>
+          <div>
+            <h4>文脈（Context）— 背景情報を惜しまず共有</h4>
+            <p>AIはあなたの頭の中を読めません。状況・前提・制約を全て共有することが重要です。</p>
+            <div class="examples">
+              <span class="ex-tag">私は初心者です</span>
+              <span class="ex-tag">予算は5万円</span>
+              <span class="ex-tag">1週間以内に完了</span>
+              <span class="ex-tag">家族向けのサービス</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-card reveal">
+          <div class="d-badge">C</div>
+          <div>
+            <h4>制約（Constraints）— 範囲を絞って精度を上げる</h4>
+            <p>制約を与えることで、AIは無限の可能性から最適なものを選びやすくなります。</p>
+            <div class="examples">
+              <span class="ex-tag">500文字以内</span>
+              <span class="ex-tag">科学的根拠のあるもの</span>
+              <span class="ex-tag">子供でも理解できる言葉</span>
+              <span class="ex-tag">無料ツールのみ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-card reveal reveal-delay-1">
+          <div class="d-badge">F</div>
+          <div>
+            <h4>形式（Format）— 使いやすい出力を指定する</h4>
+            <p>形式を指定しないと、AIは自由に決めるので期待外れになることがあります。</p>
+            <div class="examples">
+              <span class="ex-tag">箇点形式</span>
+              <span class="ex-tag">表形式</span>
+              <span class="ex-tag">ステップ1,2,3...</span>
+              <span class="ex-tag">コードブロック</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       COMBINED EXAMPLE
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">実例</span>
+        <h2 class="section-title reveal">5要素を組み合わせると、こうなる</h2>
+      </div>
+
+      <div class="comparison reveal">
+        <div class="comparison-item bad">
+          <h4>✗ 要素なし</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"ダイエットの方法を教えて"</p>
+          <p>一般的なアドバイス。科学的根拠が薄く、個人差を考慮していない。</p>
+        </div>
+        <div class="comparison-item good">
+          <h4>✓ 5要素あり</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"あなたは栄養士です。忙しい会社員である私（30代男性）が、3ヶ月で5kg痩せるための食事と運動の方法を、科学的根拠に基づいて、週ごとに分けて箇点でまとめてください。"</p>
+          <p>科学的根拠に基づく具体的な食事指導。安全性を考慮したアドバイス。</p>
+        </div>
+      </div>
+
+      <div class="combo-box reveal">
+        <div class="combo-label">✦ 5要素の内訳</div>
+        <div class="combo-breakdown">
+          <div class="combo-item">
+            <div class="ci-label">Role</div>
+            <div class="ci-val">栄養士</div>
+          </div>
+          <div class="combo-item">
+            <div class="ci-label">Task</div>
+            <div class="ci-val">食事と運動の方法を教える</div>
+          </div>
+          <div class="combo-item">
+            <div class="ci-label">Context</div>
+            <div class="ci-val">忙しい会社員、30代男性</div>
+          </div>
+          <div class="combo-item">
+            <div class="ci-label">Constraints</div>
+            <div class="ci-val">3ヶ月で5kg、科学的根拠</div>
+          </div>
+          <div class="combo-item">
+            <div class="ci-label">Format</div>
+            <div class="ci-val">週ごとに分けて箇点</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CHECKLIST
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">チェックリスト</span>
+        <h2 class="section-title reveal">依頼を送る前の確認リスト</h2>
+      </div>
+
+      <div class="check-card reveal">
+        <h3>5要素チェック</h3>
+        <label class="check-row">
+          <input type="checkbox"> 役割を指定したか？（あなたは○○です）
+        </label>
+        <label class="check-row">
+          <input type="checkbox"> タスクが具体的か？（動詞で明確に）
+        </label>
+        <label class="check-row">
+          <input type="checkbox"> 必要な文脈を提供したか？（背景・状況）
+        </label>
+        <label class="check-row">
+          <input type="checkbox"> 制約条件を明確にしたか？（長さ・品質・コスト）
+        </label>
+        <label class="check-row">
+          <input type="checkbox"> 出力形式を指定したか？（箇点・表・ステップ）
+        </label>
+      </div>
+
+      <div class="highlight-quote reveal" style="margin-top:1.5rem;">
+        <p>3つ以上チェックできれば、かなり良い依頼です。全部揃えば、プロ並みの回答が期待できます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav-bar bottom-nav">
+    <div class="container">
+      <a href="common-issues.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">良い依頼の5つの要素</span>
+      <a href="role-importance.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 AI Learning Guide &nbsp;·&nbsp; <a href="index.html">目次に戻る</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

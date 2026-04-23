@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIの精度は入力設計で決まる | AI入力設計ガイド</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+/* ============================================
+   INDEX PAGE — 全セクション専用スタイル
+   ============================================ */
+
+/* ① HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(160deg, #0A0A0F 0%, #16213E 55%, #1a1040 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0 80px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 50%, rgba(99,102,241,0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 85% 30%, rgba(236,72,153,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 60% 80%, rgba(99,102,241,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99,102,241,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+.hero .container { position: relative; z-index: 1; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #A5B4FC;
+  background: rgba(99,102,241,0.12);
+  border: 1px solid rgba(99,102,241,0.28);
+  padding: 0.4rem 1.1rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+}
+.hero h1 {
+  color: #FFF;
+  max-width: 760px;
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+}
+.hero h1 .grad {
+  background: linear-gradient(135deg, #A5B4FC 0%, #EC4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.62);
+  max-width: 540px;
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+}
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex-wrap: wrap;
+}
+.stat-item .stat-num {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #FFF;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.stat-item .stat-num span {
+  background: linear-gradient(135deg, #A5B4FC, #818CF8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-item .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.42); font-weight: 500; }
+
+/* ② PROBLEM — 共感ストーリー */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+.story-card {
+  background: #FFF;
+  border: 1px solid rgba(239,68,68,0.12);
+  border-radius: 18px;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.story-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #EF4444, #F87171);
+}
+.story-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(239,68,68,0.08); }
+.story-card .sc-icon { font-size: 1.75rem; margin-bottom: 0.75rem; display: block; }
+.story-card h4 { color: #1E1E2E; margin-bottom: 0.5rem; }
+.story-card p  { font-size: 0.875rem; }
+.story-insight {
+  background: linear-gradient(135deg, rgba(99,102,241,0.06), rgba(129,140,248,0.03));
+  border: 1.5px solid rgba(99,102,241,0.18);
+  border-radius: 18px;
+  padding: 2.5rem;
+  margin-top: 2.5rem;
+  text-align: center;
+}
+.story-insight .si-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6366F1;
+  margin-bottom: 1rem;
+}
+.story-insight h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); color: #1E1E2E; line-height: 1.4; }
+
+/* ③ ESSENCE — 本質説明 */
+.essence-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+.essence-box {
+  background: #FFF;
+  border: 1px solid rgba(99,102,241,0.12);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+}
+.essence-box .eb-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+.essence-box h4 { color: #1E1E2E; margin-bottom: 0.5rem; }
+.essence-box p  { font-size: 0.85rem; }
+.essence-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6366F1;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.essence-arrow span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8888AA; }
+.key-messages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.key-msg {
+  background: linear-gradient(135deg, rgba(99,102,241,0.06), rgba(99,102,241,0.02));
+  border: 1px solid rgba(99,102,241,0.15);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+}
+.key-msg:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.3); }
+.key-msg .km-dot {
+  width: 0.5rem; height: 0.5rem;
+  border-radius: 50%;
+  background: #6366F1;
+  flex-shrink: 0;
+  margin-top: 0.45rem;
+}
+.key-msg p { font-size: 0.9rem; font-weight: 600; color: #1E1E2E; line-height: 1.5; }
+</style>
+
+<style>
+/* ④ COMPARISON */
+.comp-full {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.comp-card {
+  border-radius: 20px;
+  padding: 2.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.comp-card:hover { transform: translateY(-4px); }
+.comp-card.ng {
+  background: linear-gradient(135deg, #FFF5F5, #FFF);
+  border: 1.5px solid rgba(239,68,68,0.22);
+}
+.comp-card.ok {
+  background: linear-gradient(135deg, #F0FDF4, #FFF);
+  border: 1.5px solid rgba(16,185,129,0.28);
+}
+.comp-card .cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 100px;
+  margin-bottom: 1.25rem;
+}
+.comp-card.ng .cc-badge { background: rgba(239,68,68,0.1); color: #EF4444; }
+.comp-card.ok .cc-badge { background: rgba(16,185,129,0.1); color: #10B981; }
+.comp-card .cc-prompt {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1E1E2E;
+  background: rgba(0,0,0,0.04);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0;
+  line-height: 1.65;
+  font-family: -apple-system, sans-serif;
+}
+.comp-card.ng .cc-prompt { border-left: 3px solid #EF4444; }
+.comp-card.ok .cc-prompt { border-left: 3px solid #10B981; }
+.comp-card .cc-result { font-size: 0.875rem; color: #4A4A6A; line-height: 1.75; }
+.comp-card .cc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.comp-card .cc-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+}
+.comp-card.ng .cc-tag { background: rgba(239,68,68,0.08); color: #EF4444; }
+.comp-card.ok .cc-tag { background: rgba(16,185,129,0.08); color: #10B981; }
+
+/* ⑤ MISTAKES */
+.mistake-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+.mistake-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  align-items: flex-start;
+  background: #FFF;
+  border: 1px solid rgba(245,158,11,0.15);
+  border-left: 4px solid #F59E0B;
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+.mistake-item:hover { transform: translateX(4px); box-shadow: 0 6px 20px rgba(245,158,11,0.08); }
+.mistake-num {
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #F59E0B, #FCD34D);
+  color: #FFF;
+  font-size: 0.9rem;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.mistake-body h4 { color: #92400E; margin-bottom: 0.35rem; }
+.mistake-body .mb-bad {
+  font-size: 0.875rem;
+  color: #EF4444;
+  font-weight: 600;
+  font-family: 'SF Mono', monospace;
+  background: rgba(239,68,68,0.06);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  margin: 0.4rem 0;
+  display: inline-block;
+}
+.mistake-body p { font-size: 0.875rem; }
+.mistake-body .mb-fix {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(245,158,11,0.12);
+  font-size: 0.85rem;
+  color: #10B981;
+  font-weight: 600;
+}
+
+/* ⑥ ROLE CONCEPT */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.concept-card {
+  background: #FFF;
+  border: 1px solid rgba(99,102,241,0.1);
+  border-radius: 16px;
+  padding: 1.75rem;
+  transition: all 0.3s ease;
+}
+.concept-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.25); }
+.concept-card .cc-num {
+  font-size: 2.2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #6366F1, #818CF8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.concept-card h4 { color: #1E1E2E; margin-bottom: 0.4rem; }
+.concept-card p  { font-size: 0.875rem; }
+.concept-card .cc-example {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #6366F1;
+  font-weight: 600;
+  background: rgba(99,102,241,0.07);
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  display: inline-block;
+  font-family: 'SF Mono', monospace;
+}
+
+/* ⑦ ROLE SELECTION */
+.role-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.role-cat-card {
+  background: #FFF;
+  border: 1px solid rgba(99,102,241,0.1);
+  border-radius: 16px;
+  padding: 1.75rem;
+  transition: all 0.3s ease;
+}
+.role-cat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(99,102,241,0.1); }
+.role-cat-card .rcc-icon { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+.role-cat-card h4 { color: #1E1E2E; margin-bottom: 0.75rem; }
+.role-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.role-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(99,102,241,0.07);
+  color: #4A4A6A;
+  border: 1px solid rgba(99,102,241,0.12);
+  border-radius: 100px;
+  padding: 0.25rem 0.7rem;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+.role-tag:hover { background: rgba(99,102,241,0.14); color: #6366F1; border-color: rgba(99,102,241,0.3); }
+
+/* ⑧ WORD DESIGN */
+.word-swap-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+.word-swap {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  background: #FFF;
+  border: 1px solid rgba(99,102,241,0.1);
+  border-radius: 10px;
+  padding: 0.85rem 1.25rem;
+  transition: all 0.25s ease;
+}
+.word-swap:hover { border-color: rgba(99,102,241,0.25); box-shadow: 0 4px 14px rgba(99,102,241,0.07); }
+.word-swap .ws-bad { font-size: 0.875rem; color: #EF4444; font-weight: 600; text-decoration: line-through; text-decoration-color: rgba(239,68,68,0.45); }
+.word-swap .ws-arrow { color: #6366F1; font-size: 1rem; font-weight: 700; flex-shrink: 0; }
+.word-swap .ws-good { font-size: 0.875rem; color: #10B981; font-weight: 700; }
+</style>
+
+<style>
+/* ⑨ TEMPLATES */
+.tpl-card {
+  background: #FFF;
+  border: 1px solid rgba(99,102,241,0.12);
+  border-radius: 18px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.tpl-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366F1, #818CF8, #EC4899);
+}
+.tpl-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.25); }
+.tpl-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem; }
+.tpl-title { display: flex; align-items: center; gap: 0.75rem; }
+.tpl-icon {
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366F1, #818CF8);
+  color: #FFF;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.tpl-card h4 { font-size: 1rem; color: #1E1E2E; }
+.copy-btn {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6366F1;
+  background: rgba(99,102,241,0.08);
+  border: 1px solid rgba(99,102,241,0.2);
+  border-radius: 100px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.copy-btn:hover { background: rgba(99,102,241,0.15); }
+.tpl-code {
+  background: #F8F8FF;
+  border: 1px solid rgba(99,102,241,0.1);
+  border-radius: 10px;
+  padding: 1.25rem;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: #4A4A6A;
+  margin-bottom: 1rem;
+}
+.tpl-code .ph { color: #6366F1; font-weight: 700; background: rgba(99,102,241,0.1); border-radius: 4px; padding: 0.05em 0.3em; }
+.tpl-example {
+  background: linear-gradient(135deg, rgba(16,185,129,0.05), rgba(16,185,129,0.02));
+  border: 1px solid rgba(16,185,129,0.15);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+.tpl-example .ex-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #10B981; margin-bottom: 0.4rem; }
+.tpl-example p { font-size: 0.875rem; color: #4A4A6A; line-height: 1.75; }
+
+/* ⑩ PRACTICE WORK */
+.practice-flow { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; position: relative; }
+.practice-flow::before {
+  content: '';
+  position: absolute;
+  left: 1.2rem; top: 2.5rem; bottom: 2.5rem;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(99,102,241,0.4), rgba(99,102,241,0.1));
+}
+.pf-step { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1.25rem; align-items: flex-start; margin-bottom: 1rem; position: relative; z-index: 1; }
+.pf-dot {
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; font-weight: 800; color: #FFF; flex-shrink: 0;
+}
+.pf-dot.s1 { background: #EF4444; }
+.pf-dot.s2 { background: #F59E0B; }
+.pf-dot.s3 { background: #F59E0B; }
+.pf-dot.s4 { background: #F59E0B; }
+.pf-dot.s5 { background: #10B981; }
+.pf-body {
+  background: #FFF;
+  border: 1px solid rgba(99,102,241,0.1);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+}
+.pf-body:hover { border-color: rgba(99,102,241,0.25); box-shadow: 0 4px 16px rgba(99,102,241,0.07); }
+.pf-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.pf-body.s1 .pf-label { color: #EF4444; }
+.pf-body.s2 .pf-label, .pf-body.s3 .pf-label, .pf-body.s4 .pf-label { color: #F59E0B; }
+.pf-body.s5 .pf-label { color: #10B981; }
+.pf-prompt {
+  font-size: 0.95rem; font-weight: 600; color: #1E1E2E;
+  background: rgba(0,0,0,0.03); border-radius: 8px;
+  padding: 0.75rem 1rem; margin: 0.5rem 0; line-height: 1.6;
+}
+.pf-note { font-size: 0.85rem; color: #8888AA; margin-top: 0.4rem; }
+.added-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.added-tag {
+  font-size: 0.72rem; font-weight: 700;
+  background: rgba(99,102,241,0.1); color: #6366F1;
+  border: 1px solid rgba(99,102,241,0.2);
+  border-radius: 100px; padding: 0.2rem 0.6rem;
+}
+
+/* ⑪ APPAREL CASE — 最重要セクション */
+.case-hero {
+  background: linear-gradient(160deg, #0A0A0F 0%, #16213E 100%);
+  border-radius: 24px;
+  padding: 3rem;
+  margin-top: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.case-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(99,102,241,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.case-hero .container { position: relative; z-index: 1; }
+.case-hero .ch-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A5B4FC; margin-bottom: 1rem; }
+.case-hero h3 { color: #FFF; font-size: clamp(1.2rem, 2.5vw, 1.7rem); margin-bottom: 1rem; line-height: 1.4; }
+.case-hero p { color: rgba(255,255,255,0.65); font-size: 0.95rem; line-height: 1.8; }
+.case-key-msg {
+  background: rgba(99,102,241,0.15);
+  border: 1px solid rgba(99,102,241,0.35);
+  border-radius: 14px;
+  padding: 1.5rem 2rem;
+  margin-top: 2rem;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+.case-key-msg p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 800;
+  color: #FFF;
+  line-height: 1.5;
+}
+.case-key-msg p span {
+  background: linear-gradient(135deg, #A5B4FC, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.apparel-comp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.apparel-card {
+  border-radius: 18px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+.apparel-card:hover { transform: translateY(-4px); }
+.apparel-card.bad {
+  background: linear-gradient(135deg, #FFF5F5, #FFF);
+  border: 1.5px solid rgba(239,68,68,0.2);
+}
+.apparel-card.good {
+  background: linear-gradient(135deg, #F0FDF4, #FFF);
+  border: 1.5px solid rgba(16,185,129,0.25);
+}
+.apparel-card .ac-label {
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.3rem 0.85rem; border-radius: 100px; margin-bottom: 1.25rem; display: inline-block;
+}
+.apparel-card.bad .ac-label { background: rgba(239,68,68,0.1); color: #EF4444; }
+.apparel-card.good .ac-label { background: rgba(16,185,129,0.1); color: #10B981; }
+.apparel-card .ac-product { font-size: 0.8rem; font-weight: 700; color: #8888AA; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.apparel-card .ac-prompt {
+  font-size: 0.9rem; font-weight: 600; color: #1E1E2E;
+  background: rgba(0,0,0,0.04); border-radius: 8px;
+  padding: 0.85rem 1rem; margin: 0.5rem 0; line-height: 1.6;
+}
+.apparel-card.bad .ac-prompt { border-left: 3px solid #EF4444; }
+.apparel-card.good .ac-prompt { border-left: 3px solid #10B981; }
+.apparel-card .ac-result { font-size: 0.85rem; color: #4A4A6A; line-height: 1.75; margin-top: 0.5rem; }
+
+/* ⑫ IMPROVEMENT */
+.improve-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.improve-card {
+  background: #FFF;
+  border: 1px solid rgba(99,102,241,0.1);
+  border-radius: 16px;
+  padding: 1.75rem;
+  transition: all 0.3s ease;
+}
+.improve-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.25); }
+.improve-card .ic-icon { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
+.improve-card h4 { color: #1E1E2E; margin-bottom: 0.5rem; }
+.improve-card p  { font-size: 0.875rem; }
+.improve-card .ic-example {
+  margin-top: 0.75rem;
+  font-size: 0.8rem; color: #6366F1; font-weight: 600;
+  background: rgba(99,102,241,0.07); border-radius: 6px;
+  padding: 0.35rem 0.75rem; display: inline-block;
+}
+
+/* ⑬ SUMMARY / FINAL CTA */
+.final-cta {
+  background: linear-gradient(160deg, #0A0A0F 0%, #16213E 100%);
+  padding: 120px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(99,102,241,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.final-cta .container { position: relative; z-index: 1; }
+.final-cta .fc-quote {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #FFF;
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+.final-cta .fc-quote span {
+  background: linear-gradient(135deg, #A5B4FC, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.final-cta p { color: rgba(255,255,255,0.55); max-width: 500px; margin: 0 auto 2.5rem; font-size: 1.05rem; line-height: 1.85; }
+
+/* TOC nav */
+.toc-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.toc-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #FFF;
+  border: 1px solid rgba(99,102,241,0.1);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+.toc-link:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.25); }
+.toc-link .tl-num {
+  width: 2.25rem; height: 2.25rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6366F1, #818CF8);
+  color: #FFF; font-size: 0.85rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.toc-link .tl-body { flex: 1; }
+.toc-link .tl-body h4 { font-size: 0.9rem; color: #1E1E2E; margin-bottom: 0.2rem; }
+.toc-link .tl-body p  { font-size: 0.78rem; color: #8888AA; }
+.toc-link .tl-arrow { color: #C7C7E0; transition: all 0.3s ease; }
+.toc-link:hover .tl-arrow { transform: translateX(4px); color: #6366F1; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .comp-full { grid-template-columns: 1fr; }
+  .apparel-comp { grid-template-columns: 1fr; }
+  .essence-diagram { grid-template-columns: 1fr; }
+  .essence-arrow { flex-direction: row; }
+  .case-hero { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     ① HERO：強いキャッチコピー + 問題提起
+     ============================================ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow reveal">✦ AI入力設計ガイド 2026</div>
+    <h1 class="reveal reveal-delay-1">
+      AIが悪いのではない。<br>
+      <span class="grad">入力設計</span>が、すべてを決める。
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      同じAIを使っても、成果が出る人と出ない人がいる。<br>
+      その差は「才能」でも「ツール」でもなく、<strong style="color:#A5B4FC;">入力の設計力</strong>にある。
+    </p>
+    <div class="btn-group reveal reveal-delay-3">
+      <a href="#problem" class="btn btn-primary">なぜ成果が出ないのか →</a>
+      <a href="#toc" class="btn btn-outline">目次を見る</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================
+     ② PROBLEM：共感ストーリー + 問題提起
+     ============================================ -->
+<section class="bg-white" id="problem">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">問題提起</span>
+      <h2 class="section-title reveal">AIを使っているのに、なぜ成果が出ないのか</h2>
+      <p class="section-subtitle reveal">
+        こんな経験、ありませんか？
+      </p>
+    </div>
+
+    <div class="story-grid" data-stagger>
+      <div class="story-card reveal">
+        <span class="sc-icon">😤</span>
+        <h4>何度聞いても的外れ</h4>
+        <p>「もっと詳しく」「違う、そうじゃない」を繰り返す。時間だけが過ぎていく。</p>
+      </div>
+      <div class="story-card reveal reveal-delay-1">
+        <span class="sc-icon">📋</span>
+        <h4>コピペしても使えない</h4>
+        <p>AIが出した文章をそのまま使おうとしても、なんか違う。結局自分で書き直す。</p>
+      </div>
+      <div class="story-card reveal reveal-delay-2">
+        <span class="sc-icon">🔄</span>
+        <h4>毎回同じ結果</h4>
+        <p>テンプレートを使い回しているのに、いつも似たような回答しか返ってこない。</p>
+      </div>
+      <div class="story-card reveal reveal-delay-3">
+        <span class="sc-icon">😔</span>
+        <h4>「AIって大したことない」</h4>
+        <p>周りは「AIで仕事が変わった」と言うのに、自分には効果を感じられない。</p>
+      </div>
+    </div>
+
+    <div class="story-insight reveal">
+      <div class="si-label">✦ 本質</div>
+      <h3>これは、AIの問題ではありません。<br>「入力の設計」の問題です。</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ③ ESSENCE：AIの本質 + 推測モデルの説明
+     ============================================ -->
+<section class="bg-soft">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">本質の理解</span>
+      <h2 class="section-title reveal">AIは「推測する機械」である</h2>
+      <p class="section-subtitle reveal">
+        AIは魔法ではありません。与えられた情報をもとに、「最も確率の高い回答」を生成するだけです。
+      </p>
+    </div>
+
+    <!-- 図解：入力 → AI → 出力 -->
+    <div class="essence-diagram reveal">
+      <div class="essence-box">
+        <span class="eb-icon">📝</span>
+        <h4>あなたの入力</h4>
+        <p>AIが持つ唯一の情報源。ここが曖昧なら、すべてが曖昧になる。</p>
+      </div>
+      <div class="essence-arrow">
+        <span>→</span>
+        <span>処理</span>
+      </div>
+      <div class="essence-box">
+        <span class="eb-icon">🤖</span>
+        <h4>AIの推測</h4>
+        <p>入力から「最も確率の高い回答」を生成。文脈が少ないほど、ズレが大きくなる。</p>
+      </div>
+      <div class="essence-arrow">
+        <span>→</span>
+        <span>出力</span>
+      </div>
+      <div class="essence-box">
+        <span class="eb-icon">📤</span>
+        <h4>回答の質</h4>
+        <p>入力の設計レベルがそのまま出力の質になる。AIは設計した人の精度になる。</p>
+      </div>
+    </div>
+
+    <!-- 重要メッセージ -->
+    <div class="key-messages" data-stagger>
+      <div class="key-msg reveal">
+        <div class="km-dot"></div>
+        <p>AIは文脈から推測するしかない</p>
+      </div>
+      <div class="key-msg reveal reveal-delay-1">
+        <div class="km-dot"></div>
+        <p>情報が少ないほどズレる</p>
+      </div>
+      <div class="key-msg reveal reveal-delay-2">
+        <div class="km-dot"></div>
+        <p>同じプロンプトは同じ結果しか生まない</p>
+      </div>
+      <div class="key-msg reveal reveal-delay-3">
+        <div class="km-dot"></div>
+        <p>同じプロンプト＝同じ戦略＝ズレる</p>
+      </div>
+      <div class="key-msg reveal reveal-delay-4">
+        <div class="km-dot"></div>
+        <p>AIは「設計した人の精度」になる</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ④ COMPARISON：NG vs OK（超重要）
+     ============================================ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Before / After</span>
+      <h2 class="section-title reveal">同じ依頼でも、設計次第でここまで変わる</h2>
+      <p class="section-subtitle reveal">
+        入力の質が、AIの回答品質をすべて決めます。3つの実例で確認しましょう。
+      </p>
+    </div>
+
+    <!-- 比較1 -->
+    <div class="comp-full reveal">
+      <div class="comp-card ng">
+        <span class="cc-badge">✗ NG</span>
+        <p style="font-size:0.8rem;color:#8888AA;margin-bottom:0.5rem;">情報が足りない依頼</p>
+        <div class="cc-prompt">"ブログ記事を書いて"</div>
+        <p class="cc-result">AIは何について、誰向けに、どんなトーンで書けばいいかわからない。一般的で使えない記事が出てくる。</p>
+        <div class="cc-tags">
+          <span class="cc-tag">役割なし</span>
+          <span class="cc-tag">対象なし</span>
+          <span class="cc-tag">目的なし</span>
+          <span class="cc-tag">形式なし</span>
+        </div>
+      </div>
+      <div class="comp-card ok">
+        <span class="cc-badge">✓ OK</span>
+        <p style="font-size:0.8rem;color:#8888AA;margin-bottom:0.5rem;">設計された依頼</p>
+        <div class="cc-prompt">"あなたは人気ブロガーです。初心者向けに『毎日の習慣で人生を変える方法』というテーマで500文字、具体例3つ、箇点形式で書いてください。"</div>
+        <p class="cc-result">役割・対象・テーマ・長さ・形式が揃っている。AIは迷わず最適な記事を生成できる。</p>
+        <div class="cc-tags">
+          <span class="cc-tag">役割あり</span>
+          <span class="cc-tag">対象あり</span>
+          <span class="cc-tag">制約あり</span>
+          <span class="cc-tag">形式あり</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 比較2 -->
+    <div class="comp-full reveal" style="margin-top:1.5rem;">
+      <div class="comp-card ng">
+        <span class="cc-badge">✗ NG</span>
+        <p style="font-size:0.8rem;color:#8888AA;margin-bottom:0.5rem;">目的が不明な依頼</p>
+        <div class="cc-prompt">"健康について教えて"</div>
+        <p class="cc-result">ダイエット・筋トレ・睡眠・メンタルヘルス…どれを求めているかわからず、「野菜を食べましょう」で終わる。</p>
+        <div class="cc-tags">
+          <span class="cc-tag">目的不明</span>
+          <span class="cc-tag">対象不明</span>
+          <span class="cc-tag">レベル不明</span>
+        </div>
+      </div>
+      <div class="comp-card ok">
+        <span class="cc-badge">✓ OK</span>
+        <p style="font-size:0.8rem;color:#8888AA;margin-bottom:0.5rem;">文脈が揃った依頼</p>
+        <div class="cc-prompt">"あなたは栄養士です。忙しい会社員（30代男性）が3ヶ月で5kg痩せるための食事と運動の方法を、科学的根拠に基づいて週ごとに箇点でまとめてください。"</div>
+        <p class="cc-result">専門家の視点・対象・目標・制約・形式が揃い、実践的で信頼できる回答が得られる。</p>
+        <div class="cc-tags">
+          <span class="cc-tag">役割あり</span>
+          <span class="cc-tag">文脈あり</span>
+          <span class="cc-tag">目標あり</span>
+          <span class="cc-tag">形式あり</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 比較3 -->
+    <div class="comp-full reveal" style="margin-top:1.5rem;">
+      <div class="comp-card ng">
+        <span class="cc-badge">✗ NG</span>
+        <p style="font-size:0.8rem;color:#8888AA;margin-bottom:0.5rem;">情報不足の技術的依頼</p>
+        <div class="cc-prompt">"このコードを直して"</div>
+        <p class="cc-result">コードもエラーメッセージも共有しないと、AIは「変数名を確認してください」という的外れなアドバイスしかできない。</p>
+        <div class="cc-tags">
+          <span class="cc-tag">コードなし</span>
+          <span class="cc-tag">エラーなし</span>
+          <span class="cc-tag">背景なし</span>
+        </div>
+      </div>
+      <div class="comp-card ok">
+        <span class="cc-badge">✓ OK</span>
+        <p style="font-size:0.8rem;color:#8888AA;margin-bottom:0.5rem;">情報が揃った技術的依頼</p>
+        <div class="cc-prompt">"以下のPythonコードで'TypeError: unsupported operand type'というエラーが出ます。[コード貼り付け] 原因と修正方法を教えてください。"</div>
+        <p class="cc-result">コード・エラー・目的が揃い、AIは正確な原因特定と修正案を提示できる。</p>
+        <div class="cc-tags">
+          <span class="cc-tag">コードあり</span>
+          <span class="cc-tag">エラーあり</span>
+          <span class="cc-tag">目的あり</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ⑤ MISTAKES：初心者のよくある失敗
+     ============================================ -->
+<section class="bg-soft">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">初心者のミス</span>
+      <h2 class="section-title reveal">やってしまいがちな5つの失敗</h2>
+      <p class="section-subtitle reveal">これを知っておくだけで、最初から高品質な回答が得られます。</p>
+    </div>
+
+    <div class="mistake-list" data-stagger>
+      <div class="mistake-item reveal">
+        <div class="mistake-num">1</div>
+        <div class="mistake-body">
+          <h4>情報を共有しない</h4>
+          <span class="mb-bad">"このコードが動かないんだけど"</span>
+          <p>コードもエラーも見せずに「直して」と言っても、AIは推測するしかありません。</p>
+          <div class="mb-fix">✓ 改善：コード全文・エラーメッセージ・何をしようとしているかを一緒に共有する</div>
+        </div>
+      </div>
+      <div class="mistake-item reveal reveal-delay-1">
+        <div class="mistake-num">2</div>
+        <div class="mistake-body">
+          <h4>漠然とした質問をする</h4>
+          <span class="mb-bad">"健康について教えて"</span>
+          <p>「健康」は広すぎる。AIはあなたが何を知りたいのか推測できず、一般論しか返せません。</p>
+          <div class="mb-fix">✓ 改善：「体重を5kg減らしたい。食事と運動のアドバイスを」のように目的を明確に</div>
+        </div>
+      </div>
+      <div class="mistake-item reveal reveal-delay-2">
+        <div class="mistake-num">3</div>
+        <div class="mistake-body">
+          <h4>AIの知識を過信する</h4>
+          <span class="mb-bad">"AIなら何でも知ってるだろう"</span>
+          <p>AIはあなたの個人的な文脈を知りません。「自分のレベル」「使用環境」「制約」を省略しないこと。</p>
+          <div class="mb-fix">✓ 改善：あなたのレベル・使用ツール・過去に試した方法・制約条件を必ず共有する</div>
+        </div>
+      </div>
+      <div class="mistake-item reveal">
+        <div class="mistake-num">4</div>
+        <div class="mistake-body">
+          <h4>最初の回答をそのまま使う</h4>
+          <span class="mb-bad">"イマイチだけど、まあいいか"</span>
+          <p>AIの最初の回答は出発点です。フィードバックを重ねることで、品質は必ず上がります。</p>
+          <div class="mb-fix">✓ 改善：「もっと詳しく」「この部分を変えて」「具体例を追加して」と追加指示を出す</div>
+        </div>
+      </div>
+      <div class="mistake-item reveal reveal-delay-1">
+        <div class="mistake-num">5</div>
+        <div class="mistake-body">
+          <h4>同じプロンプトを使い回す</h4>
+          <span class="mb-bad">"前回うまくいったから、また同じので"</span>
+          <p>商品・状況・目的が変われば、プロンプトも変えなければなりません。同じ入力は同じ結果しか生みません。</p>
+          <div class="mb-fix">✓ 改善：目的・対象・状況が変わったら、プロンプトも必ず見直す</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ⑥ ROLE / PURPOSE / TARGET：概念説明
+     ============================================ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">良い依頼の構造</span>
+      <h2 class="section-title reveal">役割・目的・対象を入れるだけで、精度が変わる</h2>
+      <p class="section-subtitle reveal">
+        この3つを意識するだけで、AIの回答は別物になります。
+        難しくありません。「誰が・何を・誰に」を伝えるだけです。
+      </p>
+    </div>
+
+    <div class="concept-grid" data-stagger>
+      <div class="concept-card reveal">
+        <div class="cc-num">R</div>
+        <h4>役割（Role）</h4>
+        <p>AIに専門家の視点を与える。「あなたは○○です」と指定するだけで、専門知識を優先的に使うようになる。</p>
+        <span class="cc-example">"あなたは栄養士です"</span>
+      </div>
+      <div class="concept-card reveal reveal-delay-1">
+        <div class="cc-num">T</div>
+        <h4>タスク（Task）</h4>
+        <p>何をして欲しいかを動詞で明確に。「考えて」ではなく「分析して」「作成して」「提案して」。</p>
+        <span class="cc-example">"3つの解決策を提案して"</span>
+      </div>
+      <div class="concept-card reveal reveal-delay-2">
+        <div class="cc-num">C</div>
+        <h4>文脈（Context）</h4>
+        <p>背景情報を惜しまず共有する。AIはあなたの頭の中を読めない。状況・前提・制約を全て伝える。</p>
+        <span class="cc-example">"忙しい会社員、30代男性"</span>
+      </div>
+      <div class="concept-card reveal">
+        <div class="cc-num">C</div>
+        <h4>制約（Constraints）</h4>
+        <p>範囲を絞ることで精度が上がる。「500文字以内」「無料ツールのみ」「科学的根拠のあるもの」。</p>
+        <span class="cc-example">"500文字以内、科学的根拠"</span>
+      </div>
+      <div class="concept-card reveal reveal-delay-1">
+        <div class="cc-num">F</div>
+        <h4>形式（Format）</h4>
+        <p>出力形式を指定しないと、AIは自由に決める。「箇点形式」「表形式」「ステップバイステップ」。</p>
+        <span class="cc-example">"箇点形式、週ごとに分けて"</span>
+      </div>
+    </div>
+
+    <!-- 組み合わせ例 -->
+    <div class="highlight-quote reveal" style="margin-top:2.5rem;">
+      <p>
+        <strong>5要素を組み合わせた例：</strong><br>
+        「あなたは栄養士です。忙しい会社員（30代男性）が3ヶ月で5kg痩せるための食事と運動の方法を、科学的根拠に基づいて、週ごとに分けて箇点でまとめてください。」
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ⑦ ROLE SELECTION：役割の選び方
+     ============================================ -->
+<section class="bg-soft">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">役割の選び方</span>
+      <h2 class="section-title reveal">目的に合った役割を選ぶ</h2>
+      <p class="section-subtitle reveal">
+        「先生」より「小学校教師」、「コンサルタント」より「経営コンサルタント」。
+        具体的にするほど、AIの専門性が絞られて精度が上がります。
+      </p>
+    </div>
+
+    <div class="role-matrix" data-stagger>
+      <div class="role-cat-card reveal">
+        <span class="rcc-icon">📚</span>
+        <h4>学習・教育</h4>
+        <div class="role-tags">
+          <span class="role-tag">小学校教師</span>
+          <span class="role-tag">大学教授</span>
+          <span class="role-tag">プログラミング講師</span>
+          <span class="role-tag">チューター</span>
+          <span class="role-tag">学習コーチ</span>
+        </div>
+      </div>
+      <div class="role-cat-card reveal reveal-delay-1">
+        <span class="rcc-icon">💼</span>
+        <h4>ビジネス</h4>
+        <div class="role-tags">
+          <span class="role-tag">マーケティングマネージャー</span>
+          <span class="role-tag">経営コンサルタント</span>
+          <span class="role-tag">市場アナリスト</span>
+          <span class="role-tag">プロジェクトマネージャー</span>
+        </div>
+      </div>
+      <div class="role-cat-card reveal reveal-delay-2">
+        <span class="rcc-icon">✍️</span>
+        <h4>クリエイティブ</h4>
+        <div class="role-tags">
+          <span class="role-tag">コピーライター</span>
+          <span class="role-tag">編集者</span>
+          <span class="role-tag">クリエイティブディレクター</span>
+          <span class="role-tag">ブロガー</span>
+        </div>
+      </div>
+      <div class="role-cat-card reveal">
+        <span class="rcc-icon">🔬</span>
+        <h4>専門職</h4>
+        <div class="role-tags">
+          <span class="role-tag">栄養士</span>
+          <span class="role-tag">キャリアカウンセラー</span>
+          <span class="role-tag">ファイナンシャルアドバイザー</span>
+          <span class="role-tag">エンジニア</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 役割を磨くコツ -->
+    <div class="step-list reveal" style="margin-top:2.5rem;" data-stagger>
+      <div class="step-item reveal">
+        <div class="num-badge">1</div>
+        <div class="step-body">
+          <h4>大まかな分野を決める → 専門を絞る</h4>
+          <p>「教育」→「プログラミング講師」のように、カテゴリから専門分野へ絞り込む。</p>
+        </div>
+      </div>
+      <div class="step-item reveal reveal-delay-1">
+        <div class="num-badge">2</div>
+        <div class="step-body">
+          <h4>「ベテランの」「経験豊富な」を加える</h4>
+          <p>信頼性が高まり、より根拠のある回答が得られます。「ベテランのプログラミング講師」。</p>
+        </div>
+      </div>
+      <div class="step-item reveal reveal-delay-2">
+        <div class="num-badge">3</div>
+        <div class="step-body">
+          <h4>対象を意識した役割にする</h4>
+          <p>「初心者向けの」「子供向けの」を加えることで、トーンと内容が最適化されます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ⑧ WORD DESIGN：言葉の設計
+     ============================================ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">言葉の設計</span>
+      <h2 class="section-title reveal">AIが理解しやすい言葉に変える</h2>
+      <p class="section-subtitle reveal">
+        曖昧な言葉を具体的な言葉に置き換えるだけ。
+        これだけで、AIの解釈が変わります。
+      </p>
+    </div>
+
+    <div class="word-swap-list reveal" data-stagger>
+      <div class="word-swap">
+        <span class="ws-bad">"いい感じで"</span>
+        <span class="ws-arrow">→</span>
+        <span class="ws-good">"プロフェッショナルなトーンで"</span>
+      </div>
+      <div class="word-swap">
+        <span class="ws-bad">"たくさん"</span>
+        <span class="ws-arrow">→</span>
+        <span class="ws-good">"5つ"</span>
+      </div>
+      <div class="word-swap">
+        <span class="ws-bad">"考えて"</span>
+        <span class="ws-arrow">→</span>
+        <span class="ws-good">"分析して"</span>
+      </div>
+      <div class="word-swap">
+        <span class="ws-bad">"まとめて"</span>
+        <span class="ws-arrow">→</span>
+        <span class="ws-good">"箇点でまとめて"</span>
+      </div>
+      <div class="word-swap">
+        <span class="ws-bad">"教えて"</span>
+        <span class="ws-arrow">→</span>
+        <span class="ws-good">"ステップバイステップで説明して"</span>
+      </div>
+      <div class="word-swap">
+        <span class="ws-bad">"提案して"</span>
+        <span class="ws-arrow">→</span>
+        <span class="ws-good">"3つの具体的な解決策を提案して"</span>
+      </div>
+      <div class="word-swap">
+        <span class="ws-bad">"わかりやすく"</span>
+        <span class="ws-arrow">→</span>
+        <span class="ws-good">"中学生でも理解できる言葉で"</span>
+      </div>
+      <div class="word-swap">
+        <span class="ws-bad">"適当に"</span>
+        <span class="ws-arrow">→</span>
+        <span class="ws-good">"バランスよく、優先度順に"</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ⑨ TEMPLATES：プロンプトテンプレート
+     ============================================ -->
+<section class="bg-soft">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">テンプレート集</span>
+      <h2 class="section-title reveal">そのまま使えるプロンプトテンプレート</h2>
+      <p class="section-subtitle reveal">
+        [ ] の部分を自分の内容に置き換えるだけ。
+        初心者でも今日から高品質な依頼が作れます。
+      </p>
+    </div>
+
+    <!-- 万能テンプレート -->
+    <div class="tpl-card reveal">
+      <div class="tpl-header">
+        <div class="tpl-title">
+          <div class="tpl-icon">⭐</div>
+          <h4>万能テンプレート（5要素）</h4>
+        </div>
+        <button class="copy-btn" onclick="copyToClipboard('あなたは[専門職]です。\n[タスク]を、\n[対象者]向けに、\n[条件・制約]の範囲で、\n[形式]でお願いします。', this)">コピー</button>
+      </div>
+      <div class="tpl-code">
+あなたは<span class="ph">[専門職]</span>です。<br>
+<span class="ph">[タスク]</span>を、<br>
+<span class="ph">[対象者]</span>向けに、<br>
+<span class="ph">[条件・制約]</span>の範囲で、<br>
+<span class="ph">[形式]</span>でお願いします。
+      </div>
+      <div class="tpl-example">
+        <div class="ex-label">✓ 使用例</div>
+        <p>「あなたは栄養士です。3ヶ月で5kg痩せるための食事プランを、忙しい会社員（30代男性）向けに、科学的根拠に基づいて、週ごとに箇点形式でお願いします。」</p>
+      </div>
+    </div>
+
+    <!-- ブログ記事 -->
+    <div class="tpl-card reveal">
+      <div class="tpl-header">
+        <div class="tpl-title">
+          <div class="tpl-icon">✍️</div>
+          <h4>ブログ記事作成テンプレート</h4>
+        </div>
+        <button class="copy-btn" onclick="copyToClipboard('あなたは[専門家/ライター]です。[テーマ]についてのブログ記事を書いてください。\n[対象読者]向けに、[文字数]程度でまとめます。\n[重要なポイント]を含め、[形式]で構成してください。', this)">コピー</button>
+      </div>
+      <div class="tpl-code">
+あなたは<span class="ph">[専門家/ライター]</span>です。<span class="ph">[テーマ]</span>についてのブログ記事を書いてください。<br>
+<span class="ph">[対象読者]</span>向けに、<span class="ph">[文字数]</span>程度でまとめます。<br>
+<span class="ph">[重要なポイント]</span>を含め、<span class="ph">[形式]</span>で構成してください。
+      </div>
+      <div class="tpl-example">
+        <div class="ex-label">✓ 使用例</div>
+        <p>「あなたは健康ライターです。ストレス解消法についてのブログ記事を書いてください。忙しいビジネスパーソン向けに、800文字程度でまとめます。科学的根拠と実践的な方法を含め、箇点形式で構成してください。」</p>
+      </div>
+    </div>
+
+    <!-- 分析・調査 -->
+    <div class="tpl-card reveal">
+      <div class="tpl-header">
+        <div class="tpl-title">
+          <div class="tpl-icon">📊</div>
+          <h4>分析・調査テンプレート</h4>
+        </div>
+        <button class="copy-btn" onclick="copyToClipboard('あなたは[アナリスト/コンサルタント]です。[対象]を分析してください。\n[観点/基準]から評価し、[結論の数]つのポイントを導き出します。\n[根拠]に基づき、[形式]で報告してください。', this)">コピー</button>
+      </div>
+      <div class="tpl-code">
+あなたは<span class="ph">[アナリスト/コンサルタント]</span>です。<span class="ph">[対象]</span>を分析してください。<br>
+<span class="ph">[観点/基準]</span>から評価し、<span class="ph">[結論の数]</span>つのポイントを導き出します。<br>
+<span class="ph">[根拠]</span>に基づき、<span class="ph">[形式]</span>で報告してください。
+      </div>
+      <div class="tpl-example">
+        <div class="ex-label">✓ 使用例</div>
+        <p>「あなたは市場アナリストです。新製品の市場投入可能性を分析してください。競合・需要・収益性の観点から評価し、3つのポイントを導き出します。データに基づき、箇点形式で報告してください。」</p>
+      </div>
+    </div>
+
+    <!-- 学習・説明 -->
+    <div class="tpl-card reveal">
+      <div class="tpl-header">
+        <div class="tpl-title">
+          <div class="tpl-icon">🎓</div>
+          <h4>学習・説明テンプレート</h4>
+        </div>
+        <button class="copy-btn" onclick="copyToClipboard('あなたは[教師/講師]です。[トピック]を[対象レベル]向けに説明してください。\n[重要な概念]をカバーし、[例の数]つの具体例を入れてください。\n[難易度]の言葉を使い、[形式]でまとめてください。', this)">コピー</button>
+      </div>
+      <div class="tpl-code">
+あなたは<span class="ph">[教師/講師]</span>です。<span class="ph">[トピック]</span>を<span class="ph">[対象レベル]</span>向けに説明してください。<br>
+<span class="ph">[重要な概念]</span>をカバーし、<span class="ph">[例の数]</span>つの具体例を入れてください。<br>
+<span class="ph">[難易度]</span>の言葉を使い、<span class="ph">[形式]</span>でまとめてください。
+      </div>
+      <div class="tpl-example">
+        <div class="ex-label">✓ 使用例</div>
+        <p>「あなたはプログラミング講師です。Pythonの関数を初心者向けに説明してください。定義・呼び出し・引数の概念をカバーし、3つの具体例を入れてください。簡単な言葉を使い、ステップバイステップでまとめてください。」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ⑩ PRACTICE WORK：実践ワーク
+     ============================================ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">実践ワーク</span>
+      <h2 class="section-title reveal">1つの依頼を5ステップで改善する</h2>
+      <p class="section-subtitle reveal">
+        曖昧な依頼に要素を1つずつ追加していきます。
+        各ステップでAIに聞いて、回答の変化を実感してみましょう。
+      </p>
+    </div>
+
+    <div class="practice-flow" data-stagger>
+      <div class="pf-step reveal">
+        <div class="pf-dot s1">1</div>
+        <div class="pf-body s1">
+          <div class="pf-label">✗ 曖昧な依頼</div>
+          <div class="pf-prompt">"プレゼンテーションの資料を作って"</div>
+          <p class="pf-note">情報が足りなすぎる。AIは推測で答えるしかなく、的外れな結果になりがち。</p>
+        </div>
+      </div>
+      <div class="pf-step reveal reveal-delay-1">
+        <div class="pf-dot s2">2</div>
+        <div class="pf-body s2">
+          <div class="pf-label">+ 目的を追加</div>
+          <div class="pf-prompt">"新規顧客獲得のためのプレゼンテーションの資料を作って"</div>
+          <div class="added-tags"><span class="added-tag">+ 目的</span></div>
+          <p class="pf-note">営業視点での提案に変わる。内容が具体的になり始める。</p>
+        </div>
+      </div>
+      <div class="pf-step reveal reveal-delay-2">
+        <div class="pf-dot s3">3</div>
+        <div class="pf-body s3">
+          <div class="pf-label">+ 対象を追加</div>
+          <div class="pf-prompt">"新規顧客獲得のためのプレゼンテーションの資料を、30代ビジネスパーソン向けに作って"</div>
+          <div class="added-tags"><span class="added-tag">+ 目的</span><span class="added-tag">+ 対象</span></div>
+          <p class="pf-note">共感を呼ぶトーンが実現。30代向けの言葉遣いと内容になる。</p>
+        </div>
+      </div>
+      <div class="pf-step reveal">
+        <div class="pf-dot s4">4</div>
+        <div class="pf-body s4">
+          <div class="pf-label">+ 役割を追加</div>
+          <div class="pf-prompt">"あなたはマーケターです。新規顧客獲得のためのプレゼンテーションの資料を、30代ビジネスパーソン向けに作って"</div>
+          <div class="added-tags"><span class="added-tag">+ 役割</span><span class="added-tag">+ 目的</span><span class="added-tag">+ 対象</span></div>
+          <p class="pf-note">マーケティングの専門的な視点が加わり、売れる構成になる。</p>
+        </div>
+      </div>
+      <div class="pf-step reveal reveal-delay-1">
+        <div class="pf-dot s5">5</div>
+        <div class="pf-body s5">
+          <div class="pf-label">✓ 形式・制約を追加（完成）</div>
+          <div class="pf-prompt">"あなたはマーケターです。新規顧客獲得のために、30代ビジネスパーソン向けに、スライド形式でプレゼンテーション資料を作成してください。5スライド以内で、魅力的なキャッチコピーとデータを交えて。"</div>
+          <div class="added-tags"><span class="added-tag">+ 役割</span><span class="added-tag">+ 目的</span><span class="added-tag">+ 対象</span><span class="added-tag">+ 制約</span><span class="added-tag">+ 形式</span></div>
+          <p class="pf-note">5要素が揃い、専門的で実践的な資料が得られる。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ⑪ APPAREL CASE：実務での失敗事例（最重要）
+     ============================================ -->
+<section class="bg-soft">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">実務での失敗事例</span>
+      <h2 class="section-title reveal">アパレルECで起きた「同じプロンプト問題」</h2>
+      <p class="section-subtitle reveal">
+        これは実務でよく起きる、見落とされがちな失敗です。
+        あなたも同じことをしていませんか？
+      </p>
+    </div>
+
+    <!-- 問題提起ボックス -->
+    <div class="case-hero reveal">
+      <div class="ch-label">✦ 実務事例</div>
+      <h3>「商品説明文を書いて」と毎回同じプロンプトを使い回していた</h3>
+      <p>
+        あるアパレルECの担当者は、商品説明文の作成にAIを活用していました。
+        最初はうまくいったので、同じプロンプトをすべての商品に使い回すようになりました。
+        しかし、売上は一向に上がらない。なぜか？
+      </p>
+      <div class="case-key-msg">
+        <p>
+          「同じプロンプトを使うということは、<span>同じ売り方をしているということ</span>」
+        </p>
+      </div>
+    </div>
+
+    <!-- 問題の本質 -->
+    <div class="card-grid reveal" style="margin-top:2.5rem;" data-stagger>
+      <div class="card reveal">
+        <div class="icon-badge danger">🎽</div>
+        <h3>Tシャツと冬のコート</h3>
+        <p>同じ「商品説明文を書いて」でも、Tシャツは「着心地・カジュアル感」、コートは「防寒性・上品さ」を訴求すべき。同じ文章では売れない。</p>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        <div class="icon-badge danger">👗</div>
+        <h3>20代向けと40代向け</h3>
+        <p>同じデザインのワンピースでも、20代には「トレンド感・映え」、40代には「上品さ・着回し力」を伝えるべき。対象が違えば言葉も変わる。</p>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <div class="icon-badge danger">💰</div>
+        <h3>3,000円と30,000円</h3>
+        <p>価格帯が違えば、訴求ポイントも変わる。低価格帯は「コスパ・手軽さ」、高価格帯は「品質・ストーリー・希少性」を伝えなければならない。</p>
+      </div>
+    </div>
+
+    <!-- 具体的な比較 -->
+    <div class="section-header" style="margin-top:3.5rem;">
+      <span class="section-label">具体例</span>
+      <h2 class="section-title reveal">同じ「商品説明文」でも、こんなに違う</h2>
+    </div>
+
+    <!-- 比較1：Tシャツ vs コート -->
+    <div class="apparel-comp reveal">
+      <div class="apparel-card bad">
+        <span class="ac-label">✗ 使い回し（NG）</span>
+        <div class="ac-product">商品：夏のTシャツ</div>
+        <div class="ac-prompt">"あなたはECライターです。この商品の説明文を書いてください。魅力的に、購買意欲を高めるように。"</div>
+        <p class="ac-result">→ 汎用的な文章が出てくる。「高品質な素材を使用した、スタイリッシュなデザイン」のような、どの商品にも使えてしまう説明文。</p>
+      </div>
+      <div class="apparel-card good">
+        <span class="ac-label">✓ 設計された依頼（OK）</span>
+        <div class="ac-product">商品：夏のTシャツ</div>
+        <div class="ac-prompt">"あなたはアパレルECのコピーライターです。20代女性向けの夏用カジュアルTシャツ（2,800円）の商品説明文を書いてください。SNS映え・着心地の良さ・コーデのしやすさを訴求ポイントとして、150文字以内でまとめてください。"</div>
+        <p class="ac-result">→ 対象・価格帯・訴求ポイントが明確。「今年の夏、これ1枚でコーデが決まる」のような、ターゲットに刺さる文章が生成される。</p>
+      </div>
+    </div>
+
+    <!-- 比較2：冬のコート -->
+    <div class="apparel-comp reveal" style="margin-top:1.5rem;">
+      <div class="apparel-card bad">
+        <span class="ac-label">✗ 使い回し（NG）</span>
+        <div class="ac-product">商品：冬のウールコート（28,000円）</div>
+        <div class="ac-prompt">"あなたはECライターです。この商品の説明文を書いてください。魅力的に、購買意欲を高めるように。"</div>
+        <p class="ac-result">→ Tシャツと同じプロンプトを使うと、同じような汎用的な文章が出てくる。高価格帯の商品に必要な「品質・ストーリー・投資価値」が伝わらない。</p>
+      </div>
+      <div class="apparel-card good">
+        <span class="ac-label">✓ 設計された依頼（OK）</span>
+        <div class="ac-product">商品：冬のウールコート（28,000円）</div>
+        <div class="ac-prompt">"あなたはラグジュアリーブランドのコピーライターです。40代女性向けのウールコート（28,000円）の商品説明文を書いてください。上質な素材・長く使える投資価値・大人の品格を訴求ポイントとして、200文字以内でまとめてください。"</div>
+        <p class="ac-result">→ 価格帯・対象・訴求ポイントが変わることで、「10年着られる、本物の一着」のような、購買を後押しする文章が生成される。</p>
+      </div>
+    </div>
+
+    <!-- 気づきのまとめ -->
+    <div class="highlight-quote reveal" style="margin-top:2.5rem;">
+      <p>
+        <strong>気づきのポイント：</strong><br>
+        商品が変われば、売り方も変わる。売り方が変われば、プロンプトも変わる。
+        同じプロンプトを使い回すということは、すべての商品を同じ方法で売ろうとしているということです。
+        それでは、売れるはずがありません。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ⑫ IMPROVEMENT：改善方法
+     ============================================ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">改善方法</span>
+      <h2 class="section-title reveal">商品ごとに何を変えるべきか</h2>
+      <p class="section-subtitle reveal">
+        プロンプトを変えるといっても、何を変えればいいのか。
+        実務に落とし込んだ4つのポイントです。
+      </p>
+    </div>
+
+    <div class="improve-grid" data-stagger>
+      <div class="improve-card reveal">
+        <span class="ic-icon">🎯</span>
+        <h4>訴求ポイントを変える</h4>
+        <p>商品の「何が売り」かを明確にする。機能性・デザイン・コスパ・ブランド価値など、商品ごとに異なる。</p>
+        <span class="ic-example">Tシャツ → "着心地・コーデのしやすさ"<br>コート → "品質・投資価値"</span>
+      </div>
+      <div class="improve-card reveal reveal-delay-1">
+        <span class="ic-icon">👥</span>
+        <h4>対象者を変える</h4>
+        <p>誰に向けて書くかで、言葉遣い・トーン・訴求内容がすべて変わる。年齢・性別・ライフスタイルを明確に。</p>
+        <span class="ic-example">20代女性 → "トレンド・映え"<br>40代女性 → "上品さ・着回し力"</span>
+      </div>
+      <div class="improve-card reveal reveal-delay-2">
+        <span class="ic-icon">💰</span>
+        <h4>価格帯に合わせる</h4>
+        <p>価格帯によって、購買心理が異なる。低価格帯は「手軽さ・コスパ」、高価格帯は「品質・ストーリー」を訴求。</p>
+        <span class="ic-example">〜5,000円 → "コスパ・手軽さ"<br>20,000円〜 → "品質・希少性"</span>
+      </div>
+      <div class="improve-card reveal">
+        <span class="ic-icon">📅</span>
+        <h4>シーズン・シーンを変える</h4>
+        <p>同じ商品でも、夏と冬、日常とフォーマルでは訴求が変わる。使うシーンを明確にすることで、刺さる文章になる。</p>
+        <span class="ic-example">夏 → "涼しさ・軽さ"<br>冬 → "暖かさ・防寒性"</span>
+      </div>
+    </div>
+
+    <!-- 実務テンプレート -->
+    <div class="tpl-card reveal" style="margin-top:2.5rem;">
+      <div class="tpl-header">
+        <div class="tpl-title">
+          <div class="tpl-icon">🛍️</div>
+          <h4>アパレルEC商品説明文テンプレート</h4>
+        </div>
+        <button class="copy-btn" onclick="copyToClipboard('あなたは[ブランドのトーンに合ったコピーライター]です。\n[対象者（年齢・性別・ライフスタイル）]向けの[商品名（価格帯）]の商品説明文を書いてください。\n訴求ポイント：[商品の強み1]・[商品の強み2]・[商品の強み3]\n[文字数]以内で、[トーン（カジュアル/上品/トレンド感など）]にまとめてください。', this)">コピー</button>
+      </div>
+      <div class="tpl-code">
+あなたは<span class="ph">[ブランドのトーンに合ったコピーライター]</span>です。<br>
+<span class="ph">[対象者（年齢・性別・ライフスタイル）]</span>向けの<span class="ph">[商品名（価格帯）]</span>の商品説明文を書いてください。<br>
+訴求ポイント：<span class="ph">[商品の強み1]</span>・<span class="ph">[商品の強み2]</span>・<span class="ph">[商品の強み3]</span><br>
+<span class="ph">[文字数]</span>以内で、<span class="ph">[トーン（カジュアル/上品/トレンド感など）]</span>にまとめてください。
+      </div>
+      <div class="tpl-example">
+        <div class="ex-label">✓ 使用例（Tシャツ）</div>
+        <p>「あなたはカジュアルブランドのコピーライターです。20代女性向けの夏用カジュアルTシャツ（2,800円）の商品説明文を書いてください。訴求ポイント：SNS映え・着心地の良さ・コーデのしやすさ。150文字以内で、フレンドリーでトレンド感のあるトーンにまとめてください。」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ⑬ SUMMARY：まとめ + 強い一文
+     ============================================ -->
+<section class="final-cta">
+  <div class="container">
+    <div class="fc-quote reveal">
+      AIは「設計した人の精度」になる。<br>
+      <span>入力を変えれば、結果が変わる。</span>
+    </div>
+    <p class="reveal reveal-delay-1">
+      AIが悪いのではありません。<br>
+      入力の設計を変えるだけで、あなたのAI体験は180度変わります。<br>
+      今日から、「設計する側」に回りましょう。
+    </p>
+    <div class="btn-group reveal reveal-delay-2" style="justify-content:center;">
+      <a href="#problem" class="btn btn-primary">もう一度読む ↑</a>
+      <a href="#toc" class="btn btn-outline">詳細ガイドを見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TOC：詳細ページへのナビゲーション
+     ============================================ -->
+<section class="bg-soft" id="toc">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">詳細ガイド</span>
+      <h2 class="section-title reveal">各テーマをさらに深く学ぶ</h2>
+      <p class="section-subtitle reveal">各ページでは、より詳しい解説・実例・実践ワークを用意しています。</p>
+    </div>
+
+    <div class="toc-nav" data-stagger>
+      <a href="why-changes.html" class="toc-link reveal">
+        <div class="tl-num">1</div>
+        <div class="tl-body">
+          <h4>なぜ答えの質が変わるのか</h4>
+          <p>AIが「察せない」理由と入力の重要性</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="input-design.html" class="toc-link reveal reveal-delay-1">
+        <div class="tl-num">2</div>
+        <div class="tl-body">
+          <h4>AIの精度は入力設計で変わる</h4>
+          <p>良い入力を作るための基本原則</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="common-issues.html" class="toc-link reveal reveal-delay-2">
+        <div class="tl-num">3</div>
+        <div class="tl-body">
+          <h4>初心者が陥りやすい落とし穴</h4>
+          <p>よくあるミスを知って最初から避ける</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="five-elements.html" class="toc-link reveal">
+        <div class="tl-num">4</div>
+        <div class="tl-body">
+          <h4>良い依頼の5つの要素</h4>
+          <p>Role / Task / Context / Constraints / Format</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="role-importance.html" class="toc-link reveal reveal-delay-1">
+        <div class="tl-num">5</div>
+        <div class="tl-body">
+          <h4>役割指定の重要性</h4>
+          <p>「あなたは○○です」で回答が変わる理由</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="role-selection.html" class="toc-link reveal reveal-delay-2">
+        <div class="tl-num">6</div>
+        <div class="tl-body">
+          <h4>役割の選び方</h4>
+          <p>目的に合った役割を選ぶ実践ガイド</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="effective-language.html" class="toc-link reveal">
+        <div class="tl-num">7</div>
+        <div class="tl-body">
+          <h4>効果的な言葉の使い方</h4>
+          <p>AIが理解しやすい表現と避けるべき言葉</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="prompt-templates.html" class="toc-link reveal reveal-delay-1">
+        <div class="tl-num">8</div>
+        <div class="tl-body">
+          <h4>プロンプトテンプレート集</h4>
+          <p>[ ]を埋めるだけで使えるテンプレート</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="practice-work.html" class="toc-link reveal reveal-delay-2">
+        <div class="tl-num">9</div>
+        <div class="tl-body">
+          <h4>実践ワーク</h4>
+          <p>1つの依頼を段階的に改善するトレーニング</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="summary.html" class="toc-link reveal">
+        <div class="tl-num">10</div>
+        <div class="tl-body">
+          <h4>まとめ</h4>
+          <p>学習の振り返りとこれからのステップ</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 AI Learning Guide &nbsp;·&nbsp; AIの精度は入力設計で決まる</p>
+  </div>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* --- Reveal on scroll --- */
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+  /* --- Stagger children --- */
+  document.querySelectorAll('[data-stagger]').forEach((parent) => {
+    parent.querySelectorAll('.reveal').forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.08}s`;
+    });
+  });
+
+  /* --- Nav shadow on scroll --- */
+  window.addEventListener('scroll', () => {
+    document.querySelectorAll('.nav-bar').forEach(nav => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+  }, { passive: true });
+
+  /* --- Trigger reveals already in viewport --- */
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.reveal').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('visible');
+      }
+    });
+  });
+
+  /* --- Copy to clipboard --- */
+  window.copyToClipboard = function (text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'コピーしました ✓';
+      btn.style.background = 'rgba(16,185,129,0.15)';
+      btn.style.color = '#10B981';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 2000);
+    });
+  };
+})();
+</script>
+</body>
+</html>

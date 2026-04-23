@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>実践ワーク | AI教材</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       PAGE: practice-work
+       ============================================ */
+
+    /* Progressive improvement steps */
+    .improve-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 2rem;
+      position: relative;
+    }
+    .improve-flow::before {
+      content: '';
+      position: absolute;
+      left: 1.2rem;
+      top: 2.5rem;
+      bottom: 2.5rem;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(99,102,241,0.4), rgba(99,102,241,0.1));
+    }
+    .improve-step {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1.25rem;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .improve-dot {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #FFF;
+      flex-shrink: 0;
+    }
+    .improve-dot.step-1 { background: #EF4444; }
+    .improve-dot.step-2 { background: #F59E0B; }
+    .improve-dot.step-3 { background: #F59E0B; }
+    .improve-dot.step-4 { background: #F59E0B; }
+    .improve-dot.step-5 { background: #10B981; }
+
+    .improve-body {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .improve-body:hover {
+      border-color: rgba(99,102,241,0.25);
+      box-shadow: 0 4px 16px rgba(99,102,241,0.07);
+    }
+    .improve-body .ib-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .improve-body.step-1 .ib-label { color: #EF4444; }
+    .improve-body.step-2 .ib-label,
+    .improve-body.step-3 .ib-label,
+    .improve-body.step-4 .ib-label { color: #F59E0B; }
+    .improve-body.step-5 .ib-label { color: #10B981; }
+
+    .improve-body .ib-prompt {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1E1E2E;
+      background: rgba(0,0,0,0.03);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0.5rem 0;
+      font-family: -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .improve-body .ib-note {
+      font-size: 0.85rem;
+      color: #8888AA;
+      margin-top: 0.5rem;
+    }
+
+    /* Added elements badges */
+    .added-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(99,102,241,0.1);
+      color: #6366F1;
+      border: 1px solid rgba(99,102,241,0.2);
+      border-radius: 100px;
+      padding: 0.2rem 0.6rem;
+      margin: 0.25rem 0.25rem 0 0;
+    }
+
+    /* Final result */
+    .final-result {
+      background: linear-gradient(135deg, #0A0A0F, #16213E);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-top: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-result::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(99,102,241,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-result .fr-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #A5B4FC;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .final-result .fr-prompt {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.85;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1.5rem;
+    }
+    .final-result .fr-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .final-result .fr-tag {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .final-result .fr-tag strong { color: #A5B4FC; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <div class="container">
+      <a href="prompt-templates.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">実践ワーク</span>
+      <a href="summary.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">目次</a> <span>/</span> <span>Section 9</span>
+      </div>
+      <h1 class="reveal">実践ワーク</h1>
+      <p class="subtitle reveal reveal-delay-1">
+        今までの知識を活かして、実際に依頼を改善してみましょう。
+        1つの曖昧な依頼を、5ステップで完璧な依頼に変えます。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FLOW OVERVIEW
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">ワークの流れ</span>
+        <h2 class="section-title reveal">5ステップで依頼を改善する</h2>
+        <p class="section-subtitle reveal">
+          1つの曖昧な依頼に、要素を1つずつ追加していきます。
+          各ステップでAIに聞いて、回答の変化を実感してみましょう。
+        </p>
+      </div>
+
+      <div class="card-grid" data-stagger style="grid-template-columns: repeat(5, 1fr); gap: 0.75rem;">
+        <div class="card reveal" style="text-align:center;padding:1.25rem;">
+          <div style="width:2rem;height:2rem;border-radius:50%;background:#EF4444;color:#FFF;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;">1</div>
+          <p style="font-size:0.8rem;font-weight:600;color:#1E1E2E;">曖昧な依頼</p>
+        </div>
+        <div class="card reveal reveal-delay-1" style="text-align:center;padding:1.25rem;">
+          <div style="width:2rem;height:2rem;border-radius:50%;background:#F59E0B;color:#FFF;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;">2</div>
+          <p style="font-size:0.8rem;font-weight:600;color:#1E1E2E;">目的を追加</p>
+        </div>
+        <div class="card reveal reveal-delay-2" style="text-align:center;padding:1.25rem;">
+          <div style="width:2rem;height:2rem;border-radius:50%;background:#F59E0B;color:#FFF;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;">3</div>
+          <p style="font-size:0.8rem;font-weight:600;color:#1E1E2E;">対象を追加</p>
+        </div>
+        <div class="card reveal reveal-delay-3" style="text-align:center;padding:1.25rem;">
+          <div style="width:2rem;height:2rem;border-radius:50%;background:#F59E0B;color:#FFF;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;">4</div>
+          <p style="font-size:0.8rem;font-weight:600;color:#1E1E2E;">役割を追加</p>
+        </div>
+        <div class="card reveal reveal-delay-4" style="text-align:center;padding:1.25rem;">
+          <div style="width:2rem;height:2rem;border-radius:50%;background:#10B981;color:#FFF;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;">5</div>
+          <p style="font-size:0.8rem;font-weight:600;color:#1E1E2E;">形式を追加</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       STEP BY STEP
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">段階的改善</span>
+        <h2 class="section-title reveal">1つの依頼を段階的に改善する</h2>
+      </div>
+
+      <div class="improve-flow" data-stagger>
+        <div class="improve-step reveal">
+          <div class="improve-dot step-1">1</div>
+          <div class="improve-body step-1">
+            <div class="ib-label">✗ 曖昧な依頼</div>
+            <div class="ib-prompt">"プレゼンテーションの資料を作って"</div>
+            <p class="ib-note">情報が足りなすぎる。AIは推測で答えるしかなく、的外れな結果になりがち。</p>
+          </div>
+        </div>
+
+        <div class="improve-step reveal reveal-delay-1">
+          <div class="improve-dot step-2">2</div>
+          <div class="improve-body step-2">
+            <div class="ib-label">+ 目的を追加</div>
+            <div class="ib-prompt">"新規顧客獲得のためのプレゼンテーションの資料を作って"</div>
+            <div>
+              <span class="added-badge">+ 目的</span>
+            </div>
+            <p class="ib-note">営業視点での提案に変わる。内容が具体的になり始める。</p>
+          </div>
+        </div>
+
+        <div class="improve-step reveal reveal-delay-2">
+          <div class="improve-dot step-3">3</div>
+          <div class="improve-body step-3">
+            <div class="ib-label">+ 対象を追加</div>
+            <div class="ib-prompt">"新規顧客獲得のためのプレゼンテーションの資料を、30代ビジネスパーソン向けに作って"</div>
+            <div>
+              <span class="added-badge">+ 目的</span>
+              <span class="added-badge">+ 対象</span>
+            </div>
+            <p class="ib-note">共感を呼ぶトーンが実現。30代向けの言葉遣いと内容になる。</p>
+          </div>
+        </div>
+
+        <div class="improve-step reveal">
+          <div class="improve-dot step-4">4</div>
+          <div class="improve-body step-4">
+            <div class="ib-label">+ 役割を追加</div>
+            <div class="ib-prompt">"あなたはマーケターです。新規顧客獲得のためのプレゼンテーションの資料を、30代ビジネスパーソン向けに作って"</div>
+            <div>
+              <span class="added-badge">+ 役割</span>
+              <span class="added-badge">+ 目的</span>
+              <span class="added-badge">+ 対象</span>
+            </div>
+            <p class="ib-note">マーケティングの専門的な視点が加わり、売れる構成になる。</p>
+          </div>
+        </div>
+
+        <div class="improve-step reveal reveal-delay-1">
+          <div class="improve-dot step-5">5</div>
+          <div class="improve-body step-5">
+            <div class="ib-label">✓ 形式を追加（完成）</div>
+            <div class="ib-prompt">"あなたはマーケターです。新規顧客獲得のためのプレゼンテーションの資料を、30代ビジネスパーソン向けに、スライド形式で作って"</div>
+            <div>
+              <span class="added-badge">+ 役割</span>
+              <span class="added-badge">+ 目的</span>
+              <span class="added-badge">+ 対象</span>
+              <span class="added-badge">+ 形式</span>
+            </div>
+            <p class="ib-note">スライド構成が明確になり、すぐに使える形式で回答が得られる。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FINAL RESULT
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">最終形</span>
+        <h2 class="section-title reveal">完成した依頼</h2>
+      </div>
+
+      <div class="final-result reveal">
+        <div class="fr-label">✦ 完成した依頼</div>
+        <div class="fr-prompt">
+          「あなたはマーケターです。新規顧客獲得のために、30代ビジネスパーソン向けに、スライド形式でプレゼンテーション資料を作成してください。5スライド以内で、魅力的なキャッチコピーとデータを交えて。」
+        </div>
+        <div class="fr-breakdown">
+          <span class="fr-tag"><strong>役割：</strong>マーケター</span>
+          <span class="fr-tag"><strong>タスク：</strong>プレゼン資料作成</span>
+          <span class="fr-tag"><strong>文脈：</strong>新規顧客獲得、30代向け</span>
+          <span class="fr-tag"><strong>制約：</strong>5スライド以内、データ交え</span>
+          <span class="fr-tag"><strong>形式：</strong>スライド形式</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRACTICE MORE
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">さらに練習</span>
+        <h2 class="section-title reveal">他の例でも練習してみよう</h2>
+      </div>
+
+      <div class="comparison reveal">
+        <div class="comparison-item bad">
+          <h4>✗ 改善前</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"ブログ記事を書いて"</p>
+          <p>テーマ・対象・長さ・スタイルが不明。AIは推測するしかない。</p>
+        </div>
+        <div class="comparison-item good">
+          <h4>✓ 改善後</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"あなたはコピーライターです。初心者向けに健康食品の魅力を伝えるブログ記事を書いてください。科学的根拠を交え、箇点形式でまとめ、カロリー目安も入れて。"</p>
+          <p>5要素が揃い、具体的で実用的な記事が得られる。</p>
+        </div>
+      </div>
+
+      <div class="highlight-quote reveal" style="margin-top:2rem;">
+        <p>このワークを自分の依頼に当てはめて練習することで、自然に上達します。最初は完璧を目指さず、1つずつ要素を加えていきましょう。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav-bar bottom-nav">
+    <div class="container">
+      <a href="prompt-templates.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">実践ワーク</span>
+      <a href="summary.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 AI Learning Guide &nbsp;·&nbsp; <a href="index.html">目次に戻る</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>役割指定の重要性 | AI教材</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       PAGE: role-importance
+       ============================================ */
+    .effect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .effect-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .effect-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(99,102,241,0.1);
+      border-color: rgba(99,102,241,0.25);
+    }
+    .effect-card .e-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .effect-card h4 { margin-bottom: 0.4rem; color: #1E1E2E; }
+    .effect-card p  { font-size: 0.875rem; }
+
+    /* Role examples by category */
+    .role-category {
+      margin-top: 2rem;
+    }
+    .role-category-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6366F1;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .role-category-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(99,102,241,0.15);
+    }
+    .role-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .role-tag {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.15);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 0.875rem;
+      color: #4A4A6A;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+    .role-tag:hover {
+      background: rgba(99,102,241,0.07);
+      border-color: rgba(99,102,241,0.3);
+      color: #6366F1;
+    }
+
+    /* Tips list */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .tip-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .tip-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(99,102,241,0.08);
+    }
+    .tip-card .t-before {
+      font-size: 0.8rem;
+      color: #EF4444;
+      text-decoration: line-through;
+      margin-bottom: 0.25rem;
+    }
+    .tip-card .t-after {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #10B981;
+      margin-bottom: 0.5rem;
+    }
+    .tip-card p { font-size: 0.825rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <div class="container">
+      <a href="five-elements.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">役割指定の重要性</span>
+      <a href="role-selection.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">目次</a> <span>/</span> <span>Section 5</span>
+      </div>
+      <h1 class="reveal">役割指定の<br>重要性</h1>
+      <p class="subtitle reveal reveal-delay-1">
+        「あなたは○○です」と指定するだけで、AIの回答スタイルが劇的に変わります。
+        役割はAIの「フィルター」として機能します。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BEFORE / AFTER
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Before / After</span>
+        <h2 class="section-title reveal">役割ひとつで、回答がここまで変わる</h2>
+      </div>
+
+      <div class="comparison reveal">
+        <div class="comparison-item bad">
+          <h4>✗ 役割なし</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"ダイエットの方法を教えて"</p>
+          <p>一般的なアドバイス。科学的根拠が薄く、個人差を考慮していない。誰にでも当てはまる薄い内容。</p>
+        </div>
+        <div class="comparison-item good">
+          <h4>✓ 役割あり</h4>
+          <p style="font-size:1rem;font-weight:600;color:#1E1E2E;margin-bottom:0.75rem;">"あなたは栄養士です。ダイエットの方法を教えて"</p>
+          <p>科学的根拠に基づく具体的な食事指導。安全性を考慮したアドバイス。専門家の視点で構成された回答。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       WHY IT WORKS
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">なぜ効果があるのか</span>
+        <h2 class="section-title reveal">役割指定が機能する4つの理由</h2>
+        <p class="section-subtitle reveal">
+          AIは役割を指定されると、その専門性をシミュレートします。
+          人間の専門家のように、関連知識を優先的に使用します。
+        </p>
+      </div>
+
+      <div class="effect-grid" data-stagger>
+        <div class="effect-card reveal">
+          <span class="e-icon">🔍</span>
+          <h4>知識のフィルタリング</h4>
+          <p>関連性の高い情報のみを選択し、的外れな情報を排除します。</p>
+        </div>
+        <div class="effect-card reveal reveal-delay-1">
+          <span class="e-icon">📚</span>
+          <h4>専門用語の適切な使用</h4>
+          <p>その分野の専門用語を適切に織り交ぜ、信頼性を高めます。</p>
+        </div>
+        <div class="effect-card reveal reveal-delay-2">
+          <span class="e-icon">🏗️</span>
+          <h4>プロフェッショナルな構造</h4>
+          <p>専門家が使うような論理的な構成で回答を組み立てます。</p>
+        </div>
+        <div class="effect-card reveal reveal-delay-3">
+          <span class="e-icon">✅</span>
+          <h4>根拠に基づいた主張</h4>
+          <p>その分野の標準的な根拠や事例を引用した信頼性の高い回答になります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ROLE EXAMPLES
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">役割の実例集</span>
+        <h2 class="section-title reveal">目的別おすすめ役割</h2>
+        <p class="section-subtitle reveal">あなたの目的に合った役割を選んでみましょう。</p>
+      </div>
+
+      <div class="reveal">
+        <div class="role-category">
+          <div class="role-category-label">ビジネス</div>
+          <div class="role-tags">
+            <span class="role-tag">マーケティングマネージャー</span>
+            <span class="role-tag">経営コンサルタント</span>
+            <span class="role-tag">人事部長</span>
+            <span class="role-tag">市場アナリスト</span>
+            <span class="role-tag">プロジェクトマネージャー</span>
+          </div>
+        </div>
+        <div class="role-category">
+          <div class="role-category-label">教育・学習</div>
+          <div class="role-tags">
+            <span class="role-tag">小学校教師</span>
+            <span class="role-tag">大学教授</span>
+            <span class="role-tag">プログラミング講師</span>
+            <span class="role-tag">チューター</span>
+            <span class="role-tag">学習コーチ</span>
+          </div>
+        </div>
+        <div class="role-category">
+          <div class="role-category-label">クリエイティブ</div>
+          <div class="role-tags">
+            <span class="role-tag">コピーライター</span>
+            <span class="role-tag">編集者</span>
+            <span class="role-tag">クリエイティブディレクター</span>
+            <span class="role-tag">ブロガー</span>
+            <span class="role-tag">脚本家</span>
+          </div>
+        </div>
+        <div class="role-category">
+          <div class="role-category-label">専門職</div>
+          <div class="role-tags">
+            <span class="role-tag">栄養士</span>
+            <span class="role-tag">キャリアカウンセラー</span>
+            <span class="role-tag">弁護士</span>
+            <span class="role-tag">医師</span>
+            <span class="role-tag">ファイナンシャルアドバイザー</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TIPS
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">役割の付け方</span>
+        <h2 class="section-title reveal">より効果的な役割の付け方</h2>
+      </div>
+
+      <div class="tips-grid" data-stagger>
+        <div class="tip-card reveal">
+          <div class="t-before">「先生」</div>
+          <div class="t-after">「小学校教師」</div>
+          <p>具体的にするほど、AIの専門性が絞られて精度が上がります。</p>
+        </div>
+        <div class="tip-card reveal reveal-delay-1">
+          <div class="t-before">「コンサルタント」</div>
+          <div class="t-after">「経営コンサルタント」</div>
+          <p>専門性を明確にすることで、その分野の知識を優先的に使います。</p>
+        </div>
+        <div class="tip-card reveal reveal-delay-2">
+          <div class="t-before">「ライター」</div>
+          <div class="t-after">「ビジネスライター」</div>
+          <p>対象を考慮した役割にすることで、トーンや表現が最適化されます。</p>
+        </div>
+        <div class="tip-card reveal reveal-delay-3">
+          <div class="t-before">「専門家」</div>
+          <div class="t-after">「経験豊富な○○」</div>
+          <p>「経験豊富な」「ベテランの」を加えることで信頼性が高まります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav-bar bottom-nav">
+    <div class="container">
+      <a href="five-elements.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">役割指定の重要性</span>
+      <a href="role-selection.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 AI Learning Guide &nbsp;·&nbsp; <a href="index.html">目次に戻る</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

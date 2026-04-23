@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プロンプトテンプレート | AI教材</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       PAGE: prompt-templates
+       ============================================ */
+    .template-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.12);
+      border-radius: 18px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .template-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6366F1, #818CF8, #EC4899);
+    }
+    .template-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(99,102,241,0.1);
+      border-color: rgba(99,102,241,0.25);
+    }
+    .template-card .tc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .template-card .tc-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .template-card .tc-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366F1, #818CF8);
+      color: #FFF;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .template-card h3 { font-size: 1.05rem; color: #1E1E2E; }
+    .template-card .copy-btn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6366F1;
+      background: rgba(99,102,241,0.08);
+      border: 1px solid rgba(99,102,241,0.2);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .template-card .copy-btn:hover {
+      background: rgba(99,102,241,0.15);
+    }
+    .template-card .tc-code {
+      background: #F8F8FF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.875rem;
+      line-height: 1.85;
+      color: #4A4A6A;
+      margin-bottom: 1rem;
+    }
+    .template-card .tc-code .placeholder {
+      color: #6366F1;
+      font-weight: 700;
+      background: rgba(99,102,241,0.1);
+      border-radius: 4px;
+      padding: 0.05em 0.3em;
+    }
+    .template-card .tc-example {
+      background: linear-gradient(135deg, rgba(16,185,129,0.05), rgba(16,185,129,0.02));
+      border: 1px solid rgba(16,185,129,0.15);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .template-card .tc-example .ex-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #10B981;
+      margin-bottom: 0.4rem;
+    }
+    .template-card .tc-example p {
+      font-size: 0.875rem;
+      color: #4A4A6A;
+      line-height: 1.75;
+    }
+
+    /* Benefits */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .benefit-card {
+      background: #FFF;
+      border: 1px solid rgba(99,102,241,0.1);
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .benefit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(99,102,241,0.08);
+    }
+    .benefit-card .b-icon { font-size: 1.75rem; margin-bottom: 0.6rem; display: block; }
+    .benefit-card h4 { margin-bottom: 0.4rem; color: #1E1E2E; }
+    .benefit-card p  { font-size: 0.825rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <div class="container">
+      <a href="effective-language.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">プロンプトテンプレート</span>
+      <a href="practice-work.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">目次</a> <span>/</span> <span>Section 8</span>
+      </div>
+      <h1 class="reveal">プロンプト<br>テンプレート</h1>
+      <p class="subtitle reveal reveal-delay-1">
+        すぐに使えるテンプレート集です。
+        [ ]の部分を自分の内容に置き換えるだけで、高品質な依頼が完成します。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       HOW TO USE
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">使い方</span>
+        <h2 class="section-title reveal">テンプレートの使い方</h2>
+        <p class="section-subtitle reveal">各テンプレートの [ ] 部分を自分の内容に置き換えるだけ。初心者でも簡単に高品質な依頼が作れます。</p>
+      </div>
+
+      <div class="highlight-quote reveal">
+        <p>テンプレートは「出発点」です。使いながら自分のスタイルにカスタマイズしていくことで、より効果的になります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TEMPLATES
+       ============================================ -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">テンプレート集</span>
+        <h2 class="section-title reveal">すぐ使える4つのテンプレート</h2>
+      </div>
+
+      <!-- Template 1 -->
+      <div class="template-card reveal">
+        <div class="tc-header">
+          <div class="tc-title">
+            <div class="tc-icon">✍️</div>
+            <h3>ブログ記事作成テンプレート</h3>
+          </div>
+          <button class="copy-btn" onclick="copyToClipboard('あなたは[専門家/ライター]です。[テーマ]についてのブログ記事を書いてください。\n[対象読者]向けに、[文字数]程度でまとめます。\n[重要なポイント]を含め、[形式]で構成してください。', this)">コピー</button>
+        </div>
+        <div class="tc-code">
+あなたは<span class="placeholder">[専門家/ライター]</span>です。<span class="placeholder">[テーマ]</span>についてのブログ記事を書いてください。<br>
+<span class="placeholder">[対象読者]</span>向けに、<span class="placeholder">[文字数]</span>程度でまとめます。<br>
+<span class="placeholder">[重要なポイント]</span>を含め、<span class="placeholder">[形式]</span>で構成してください。
+        </div>
+        <div class="tc-example">
+          <div class="ex-label">✓ 使用例</div>
+          <p>「あなたは健康ライターです。ストレス解消法についてのブログ記事を書いてください。忙しいビジネスパーソン向けに、800文字程度でまとめます。科学的根拠と実践的な方法を含め、箇点形式で構成してください。」</p>
+        </div>
+      </div>
+
+      <!-- Template 2 -->
+      <div class="template-card reveal">
+        <div class="tc-header">
+          <div class="tc-title">
+            <div class="tc-icon">📊</div>
+            <h3>分析・調査テンプレート</h3>
+          </div>
+          <button class="copy-btn" onclick="copyToClipboard('あなたは[アナリスト/コンサルタント]です。[対象]を分析してください。\n[観点/基準]から評価し、[結論の数]つのポイントを導き出します。\n[根拠]に基づき、[形式]で報告してください。', this)">コピー</button>
+        </div>
+        <div class="tc-code">
+あなたは<span class="placeholder">[アナリスト/コンサルタント]</span>です。<span class="placeholder">[対象]</span>を分析してください。<br>
+<span class="placeholder">[観点/基準]</span>から評価し、<span class="placeholder">[結論の数]</span>つのポイントを導き出します。<br>
+<span class="placeholder">[根拠]</span>に基づき、<span class="placeholder">[形式]</span>で報告してください。
+        </div>
+        <div class="tc-example">
+          <div class="ex-label">✓ 使用例</div>
+          <p>「あなたは市場アナリストです。新製品の市場投入可能性を分析してください。競合・需要・収益性の観点から評価し、3つのポイントを導き出します。データに基づき、箇点形式で報告してください。」</p>
+        </div>
+      </div>
+
+      <!-- Template 3 -->
+      <div class="template-card reveal">
+        <div class="tc-header">
+          <div class="tc-title">
+            <div class="tc-icon">🎓</div>
+            <h3>学習・説明テンプレート</h3>
+          </div>
+          <button class="copy-btn" onclick="copyToClipboard('あなたは[教師/講師]です。[トピック]を[対象レベル]向けに説明してください。\n[重要な概念]をカバーし、[例の数]つの具体例を入れてください。\n[難易度]の言葉を使い、[形式]でまとめてください。', this)">コピー</button>
+        </div>
+        <div class="tc-code">
+あなたは<span class="placeholder">[教師/講師]</span>です。<span class="placeholder">[トピック]</span>を<span class="placeholder">[対象レベル]</span>向けに説明してください。<br>
+<span class="placeholder">[重要な概念]</span>をカバーし、<span class="placeholder">[例の数]</span>つの具体例を入れてください。<br>
+<span class="placeholder">[難易度]</span>の言葉を使い、<span class="placeholder">[形式]</span>でまとめてください。
+        </div>
+        <div class="tc-example">
+          <div class="ex-label">✓ 使用例</div>
+          <p>「あなたはプログラミング講師です。Pythonの関数を初心者向けに説明してください。定義・呼び出し・引数の概念をカバーし、3つの具体例を入れてください。簡単な言葉を使い、ステップバイステップでまとめてください。」</p>
+        </div>
+      </div>
+
+      <!-- Template 4 -->
+      <div class="template-card reveal">
+        <div class="tc-header">
+          <div class="tc-title">
+            <div class="tc-icon">⚙️</div>
+            <h3>タスク実行テンプレート</h3>
+          </div>
+          <button class="copy-btn" onclick="copyToClipboard('あなたは[専門職]です。[タスク]を実行してください。\n[条件/制約]を守り、[目標]を達成します。\n[必要な情報]を考慮し、[形式]で結果を出力してください。', this)">コピー</button>
+        </div>
+        <div class="tc-code">
+あなたは<span class="placeholder">[専門職]</span>です。<span class="placeholder">[タスク]</span>を実行してください。<br>
+<span class="placeholder">[条件/制約]</span>を守り、<span class="placeholder">[目標]</span>を達成します。<br>
+<span class="placeholder">[必要な情報]</span>を考慮し、<span class="placeholder">[形式]</span>で結果を出力してください。
+        </div>
+        <div class="tc-example">
+          <div class="ex-label">✓ 使用例</div>
+          <p>「あなたはプロジェクトマネージャーです。チームミーティングのアジェンダを作成してください。30分以内で完了し、生産性を高めることを目標とします。参加者5名・トピック3つを考慮し、時間配分付きで結果を出力してください。」</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BENEFITS
+       ============================================ -->
+  <section class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">メリット</span>
+        <h2 class="section-title reveal">テンプレート活用のメリット</h2>
+      </div>
+
+      <div class="benefit-grid" data-stagger>
+        <div class="benefit-card reveal">
+          <span class="b-icon">⚡</span>
+          <h4>時短</h4>
+          <p>毎回一から考えなくて良い。すぐに高品質な依頼が作れます。</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-1">
+          <span class="b-icon">📈</span>
+          <h4>品質向上</h4>
+          <p>構造化された依頼で、一貫して高品質な回答が得られます。</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-2">
+          <span class="b-icon">🔁</span>
+          <h4>再現性</h4>
+          <p>同じテンプレートを使うことで、同じ品質の結果が得られます。</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-3">
+          <span class="b-icon">🧠</span>
+          <h4>学習効果</h4>
+          <p>使っていくうちに、自然に良い依頼の作り方が身につきます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav-bar bottom-nav">
+    <div class="container">
+      <a href="effective-language.html" class="nav-link">← 前へ</a>
+      <span class="nav-current">プロンプトテンプレート</span>
+      <a href="practice-work.html" class="nav-link">次へ →</a>
+    </div>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 AI Learning Guide &nbsp;·&nbsp; <a href="index.html">目次に戻る</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
